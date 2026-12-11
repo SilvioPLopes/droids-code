@@ -5,20 +5,7 @@ using System.Collections.Generic;
 /// facilmente criados, com a mesma mecanica ou mecanicas um pouco
 /// diferentes, ja prontos em algum script".
 ///
-/// COMO FUNCIONA A MECANICA (a mesma do puzzle da agua, generalizada):
-/// o jogador escreve Lua no terminal; o VerificadorDePuzzle le o valor FINAL
-/// de uma ou mais variaveis globais via DroidScriptRunner.ObterVariavelNumerica
-/// e compara com o esperado. Nao ha parser, nao ha analise de codigo -- o que
-/// e avaliado e o RESULTADO, o que e pedagogicamente correto: existe mais de
-/// um caminho certo, e todos passam.
-///
-/// TRES FORMATOS SUPORTADOS, em ordem crescente de exigencia:
-///   A) UMA VARIAVEL -- "faca nivel_agua chegar a 100". Ensina laco.
-///   B) VARIAS VARIAVEIS -- "some tudo em total E conte em quantos".
-///      Ensina que o programa tem estado, nao uma resposta so.
-///   C) VARIAVEL-SENTINELA -- "so marque porta_aberta = 1 SE energia >= 50".
-///      Ensina condicional: o jogador tem que provar que testou.
-///
+/// As condições finais são combinadas com as etapas observadas pelo runner na tentativa.
 /// COMO ADICIONAR UM PUZZLE NOVO: copie uma entrada, troque os textos e as
 /// verificacoes. Nenhum script de cena muda -- o VerificadorDePuzzle so
 /// precisa do Id no Inspector.
@@ -55,7 +42,7 @@ public static class CatalogoDePuzzles
                 Solucao = "nivel_agua = 0\nwhile nivel_agua < 100 do\n  nivel_agua = nivel_agua + 10\nend",
                 Verificacoes = new List<VerificacaoDeVariavel>
                 {
-                    new VerificacaoDeVariavel { Variavel = "nivel_agua", Comparacao = TipoDeComparacao.MaiorOuIgual, Valor = 100 }
+                    new VerificacaoDeVariavel { Variavel = "nivel_agua", Comparacao = TipoDeComparacao.IgualA, Valor = 100 }
                 },
                 FalaDeVitoria = "Viu? Não foi tão difícil quanto você fingiu que ia ser.",
                 Curiosidade = "Geradores de água de Ferrovale não param quando enchem. Quem programou o original em 2041 confiava que sempre haveria alguém olhando."
@@ -76,7 +63,7 @@ public static class CatalogoDePuzzles
                 Solucao = "energia = 0\nporta_aberta = 0\nwhile energia < 50 do\n  energia = energia + 10\nend\nif energia >= 50 then\n  porta_aberta = 1\nend",
                 Verificacoes = new List<VerificacaoDeVariavel>
                 {
-                    new VerificacaoDeVariavel { Variavel = "energia", Comparacao = TipoDeComparacao.MaiorOuIgual, Valor = 50 },
+                    new VerificacaoDeVariavel { Variavel = "energia", Comparacao = TipoDeComparacao.IgualA, Valor = 50 },
                     new VerificacaoDeVariavel { Variavel = "porta_aberta", Comparacao = TipoDeComparacao.IgualA, Valor = 1 }
                 },
                 FalaDeVitoria = "Passagem liberada. Você não só carregou — você conferiu antes de agir. É diferente.",
@@ -98,7 +85,7 @@ public static class CatalogoDePuzzles
                 Solucao = "total = 0\nquantas = 0\nwhile total <= 70 do\n  total = total + 7\n  quantas = quantas + 1\nend",
                 Verificacoes = new List<VerificacaoDeVariavel>
                 {
-                    new VerificacaoDeVariavel { Variavel = "total", Comparacao = TipoDeComparacao.MaiorQue, Valor = 70 },
+                    new VerificacaoDeVariavel { Variavel = "total", Comparacao = TipoDeComparacao.IgualA, Valor = 77 },
                     new VerificacaoDeVariavel { Variavel = "quantas", Comparacao = TipoDeComparacao.IgualA, Valor = 11 }
                 },
                 FalaDeVitoria = "Onze. A balança confere. Duas contas ao mesmo tempo, no mesmo laço — isso é programa de verdade.",
@@ -120,7 +107,7 @@ public static class CatalogoDePuzzles
                 Solucao = "residuo = 60\npronto = 0\nwhile residuo >= 8 do\n  residuo = residuo - 8\nend\nif residuo < 8 then\n  pronto = 1\nend",
                 Verificacoes = new List<VerificacaoDeVariavel>
                 {
-                    new VerificacaoDeVariavel { Variavel = "residuo", Comparacao = TipoDeComparacao.Menor, Valor = 8 },
+                    new VerificacaoDeVariavel { Variavel = "residuo", Comparacao = TipoDeComparacao.IgualA, Valor = 4 },
                     new VerificacaoDeVariavel { Variavel = "pronto", Comparacao = TipoDeComparacao.IgualA, Valor = 1 }
                 },
                 FalaDeVitoria = "Sobrou quatro. Não dá pra tirar mais — e você soube parar. Saber parar é metade do laço.",
@@ -144,7 +131,7 @@ public static class CatalogoDePuzzles
                     new VerificacaoDeVariavel { Variavel = "codigo", Comparacao = TipoDeComparacao.IgualA, Valor = 29 },
                     new VerificacaoDeVariavel { Variavel = "etapas", Comparacao = TipoDeComparacao.IgualA, Valor = 3 }
                 },
-                FalaDeVitoria = "Vinte e nove. Se você tivesse somado antes de multiplicar, daria trinta e dois e a tranca ficava fechada. Ordem importa.",
+                FalaDeVitoria = "Vinte e nove. Se você tivesse somado antes de multiplicar, daria cinquenta e a tranca ficava fechada. Ordem importa.",
                 Curiosidade = "Trancas de três estágios eram padrão em depósito militar. Esta aqui é cópia pirata, feita por alguém que só viu o manual."
             },
 
@@ -164,8 +151,8 @@ public static class CatalogoDePuzzles
                 Solucao = "forca_lida = droid.obterAtributo(\"For\")\nprevisao = forca_lida * 2",
                 Verificacoes = new List<VerificacaoDeVariavel>
                 {
-                    new VerificacaoDeVariavel { Variavel = "forca_lida", Comparacao = TipoDeComparacao.MaiorQue, Valor = 0 },
-                    new VerificacaoDeVariavel { Variavel = "previsao", Comparacao = TipoDeComparacao.MaiorQue, Valor = 0 }
+                    new VerificacaoDeVariavel { Variavel = "forca_lida", Comparacao = TipoDeComparacao.MaiorOuIgual, Valor = 0 },
+                    new VerificacaoDeVariavel { Variavel = "previsao", Comparacao = TipoDeComparacao.MaiorOuIgual, Valor = 0 }
                 },
                 // Este puzzle nao pode fixar valor exato: FOR muda conforme o
                 // jogador evolui. As verificacoes checam "leu e derivou", que
@@ -190,6 +177,7 @@ public static class CatalogoDePuzzles
                 Verificacoes = new List<VerificacaoDeVariavel>
                 {
                     new VerificacaoDeVariavel { Variavel = "relogio", Comparacao = TipoDeComparacao.IgualA, Valor = 24 },
+                    new VerificacaoDeVariavel { Variavel = "espera", Comparacao = TipoDeComparacao.MaiorOuIgual, Valor = 4 },
                     new VerificacaoDeVariavel { Variavel = "seguro", Comparacao = TipoDeComparacao.IgualA, Valor = 1 }
                 },
                 FalaDeVitoria = "Duas condições ao mesmo tempo. Você não adivinhou a janela — você provou que ela existe.",
@@ -237,7 +225,7 @@ public static class CatalogoDePuzzles
                 {
                     new VerificacaoDeVariavel { Variavel = "reaproveitar", Comparacao = TipoDeComparacao.IgualA, Valor = 10 },
                     new VerificacaoDeVariavel { Variavel = "fundir", Comparacao = TipoDeComparacao.IgualA, Valor = 10 },
-                    new VerificacaoDeVariavel { Variavel = "peca", Comparacao = TipoDeComparacao.MaiorQue, Valor = 20 }
+                    new VerificacaoDeVariavel { Variavel = "peca", Comparacao = TipoDeComparacao.IgualA, Valor = 21 }
                 },
                 FalaDeVitoria = "Dez e dez. Você decidiu vinte vezes seguidas sem escrever vinte decisões. É pra isso que o laço serve.",
                 Curiosidade = "A Guilda separa par e ímpar porque as peças vinham numeradas de fábrica em pares complementares. Ninguém lembra mais disso — só continuam separando."
@@ -292,6 +280,7 @@ public class VerificacaoDeVariavel
 
     public bool Satisfeita(double lido)
     {
+        if (double.IsNaN(lido) || double.IsInfinity(lido)) return false;
         const double Epsilon = 0.0001;
         switch (Comparacao)
         {

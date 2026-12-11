@@ -91,6 +91,8 @@ public class GatilhoDeDialogo : MonoBehaviour
     private bool _playerPerto;
     private bool _jaDisparouNestaSessao;
     private int _frameConclusaoDialogo = -1;
+    private bool AjudaDoApolloNaCasa => idDoDialogo == CatalogoDeDialogos.CasaApolloConversa
+        && gameObject.scene.name == "CasaLip" && (falas == null || falas.Count == 0);
 
     private readonly ISistemaDeSalvamento _salvamento = new SalvamentoJson();
 
@@ -238,7 +240,9 @@ public class GatilhoDeDialogo : MonoBehaviour
             return;
         }
 
-        List<FalaDeDialogo> falasResolvidas = ObterFalas();
+        int pedido = AjudaDoApolloNaCasa ? PedidosDeAjudaApollo.Proximo(null) : 0;
+        List<FalaDeDialogo> falasResolvidas = pedido == 0 ? ObterFalas() :
+            new List<FalaDeDialogo> { new FalaDeDialogo { falante = "Apollo", texto = GuiaApollo.Falar(null, pedido) } };
 
         if (falasResolvidas == null && escolhas.Count == 0)
         {
@@ -256,6 +260,7 @@ public class GatilhoDeDialogo : MonoBehaviour
 
         if (!abriu) return;
 
+        if (pedido > 0) PedidosDeAjudaApollo.Confirmar(null, pedido);
         OrientarParaJogador();
 
         _jaDisparouNestaSessao = true;
@@ -280,7 +285,7 @@ public class GatilhoDeDialogo : MonoBehaviour
     void AoConcluirDialogo(EscolhaDeDialogo escolhaFeita)
     {
         // Com fallback configurado, fechar a principal tambem exige uma nova tecla.
-        if (!string.IsNullOrWhiteSpace(idDoDialogoGenerico))
+        if (AjudaDoApolloNaCasa || !string.IsNullOrWhiteSpace(idDoDialogoGenerico))
             _frameConclusaoDialogo = Time.frameCount;
 
         if (!string.IsNullOrWhiteSpace(flagAoTerminar))

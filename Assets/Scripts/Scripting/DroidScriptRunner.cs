@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using MoonSharp.Interpreter;
 
 namespace DroidsCode.Scripting
@@ -6,6 +6,7 @@ namespace DroidsCode.Scripting
     public class DroidScriptRunner
     {
         private Script _vm;
+        private ProgressoDePuzzle _progresso;
         private Coroutine _coroutine;
         private readonly TerminalDroidApi _api;
         private LimitesDeExecucao _limites;
@@ -32,12 +33,20 @@ namespace DroidsCode.Scripting
         }
 
         // false significa concorrência recusada: o job e seu resultado são preservados.
-        public bool IniciarExecucao(string codigo, LimitesDeExecucao limites)
+        public bool IniciarExecucao(string codigo, LimitesDeExecucao limites) =>
+            IniciarTentativa(codigo, limites, avaliarPuzzle: false, novaTentativa: false);
+
+        public bool IniciarExecucaoDePuzzle(string codigo, LimitesDeExecucao limites, bool novaTentativa = true) =>
+            IniciarTentativa(codigo, limites, avaliarPuzzle: true, novaTentativa: novaTentativa);
+
+        private bool IniciarTentativa(string codigo, LimitesDeExecucao limites, bool avaliarPuzzle, bool novaTentativa)
         {
             if (EstadoAtual == EstadoExecucao.Executando) return false;
             _limites = (limites ?? new LimitesDeExecucao()).CopiarValidado();
             _api.ConfigurarSaida(_limites);
             _retomadas = 0;
+            _progresso = null;
+            _api.ForcaLidaNaTentativa = null;
             UltimoResultado = null;
             EstadoAtual = EstadoExecucao.Executando;
             codigo = codigo ?? "";
@@ -53,9 +62,14 @@ namespace DroidsCode.Scripting
             }
             try
             {
-                if (_vm == null) CriarVm();
+                if (_vm == null || (avaliarPuzzle && novaTentativa)) CriarVm();
                 _api.IniciarExecucaoEquipamentos();
                 _cicloEquipamentosAberto = true;
+                if (avaliarPuzzle)
+                {
+                    _progresso = new ProgressoDePuzzle(_vm);
+                    codigo = _progresso.Preparar(codigo);
+                }
                 DynValue funcao = _vm.LoadString(codigo);
                 _coroutine = _vm.CreateCoroutine(funcao).Coroutine;
                 _coroutine.AutoYieldCounter = _limites.InstrucoesPorRetomada;
@@ -104,6 +118,7 @@ namespace DroidsCode.Scripting
             }
             finally
             {
+                _progresso?.Encerrar();
                 _coroutine = null;
                 if (!sucesso) _vm = null;
                 EstadoAtual = estado;
@@ -125,11 +140,31 @@ namespace DroidsCode.Scripting
             return UltimoResultado;
         }
 
+        public bool CumpriuEtapas(string id)
+        {
+            if (EstadoAtual != EstadoExecucao.Concluida || _progresso == null) return false;
+            if (id == CatalogoDePuzzles.IdCalibragemDoBraco)
+            {
+                var forca = _api.ForcaLidaNaTentativa;
+                return forca.HasValue && ObterVariavelNumerica("forca_lida") == forca.Value &&
+                    ObterVariavelNumerica("previsao") == 2.0 * forca.Value;
+            }
+            return _progresso.Cumpriu(id);
+        }
+
+        public string DiagnosticoNumerico(string nome)
+        {
+            var valor = _progresso?.Ler(nome) ?? _vm?.Globals.Get(nome);
+            if (valor == null || valor.IsNil()) return $"{nome} está sem valor. Confira o nome e a atribuição.";
+            if (valor.Type != DataType.Number) return $"{nome} precisa conter um número para este objetivo.";
+            return null;
+        }
+
         public double? ObterVariavelNumerica(string nomeDaVariavel)
         {
             // Não expor atribuições parciais aos verificadores de vitória.
             if (_vm == null || EstadoAtual != EstadoExecucao.Concluida) return null;
-            DynValue valor = _vm.Globals.Get(nomeDaVariavel);
+            DynValue valor = _progresso?.Ler(nomeDaVariavel) ?? _vm.Globals.Get(nomeDaVariavel);
             return valor.Type == DataType.Number ? (double?)valor.Number : null;
         }
     }

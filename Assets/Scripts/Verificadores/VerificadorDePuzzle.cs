@@ -177,10 +177,12 @@ public class VerificadorDePuzzle : MonoBehaviour
         if (_resolvido) return;
         if (terminal == null || terminal.Runner == null) return;
 
+        if (_definicao != null && !string.IsNullOrEmpty(terminal.IdDoContextoPuzzle) && terminal.IdDoContextoPuzzle != _definicao.Id) return;
         List<VerificacaoDeVariavel> condicoes = ObterCondicoes();
         if (condicoes.Count == 0) return;
 
         bool todasSatisfeitas = true;
+        string orientacao = null;
 
         foreach (VerificacaoDeVariavel cond in condicoes)
         {
@@ -197,8 +199,17 @@ public class VerificadorDePuzzle : MonoBehaviour
             if (!lido.HasValue || !cond.Satisfeita(lido.Value))
             {
                 todasSatisfeitas = false;
+                if (orientacao == null) orientacao = terminal.Runner.DiagnosticoNumerico(cond.Variavel) ??
+                    $"Confira o resultado: {cond.Variavel} vale {lido}; esperado {cond.Descrever()}.";
             }
         }
+
+        if (todasSatisfeitas && _definicao != null && !terminal.Runner.CumpriuEtapas(_definicao.Id))
+        {
+            todasSatisfeitas = false;
+            orientacao = _definicao.Dica;
+        }
+        if (orientacao != null && _definicao != null) terminal.EscreverNoLog(orientacao);
 
         if (todasSatisfeitas)
         {

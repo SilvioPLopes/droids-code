@@ -39,11 +39,38 @@ public class QuestUIManager : MonoBehaviour
     public System.Action AoFechar;
 
     private string _selecionada;
+    private bool orientacaoSelecionada;
+    public TextMeshProUGUI textoApollo;
+    public Button botaoConversar;
+
+    public void Conversar()
+    {
+        var quest = CatalogoDeQuests.Obter(_selecionada);
+        int pedido = PedidosDeAjudaApollo.Proximo(quest);
+        PedidosDeAjudaApollo.Confirmar(quest, pedido);
+        AtualizarFala(quest);
+        var rolagem = textoApollo.GetComponentInParent<ScrollRect>();
+        if (rolagem != null)
+        {
+            Canvas.ForceUpdateCanvases();
+            rolagem.verticalNormalizedPosition = 0f;
+        }
+    }
+
+    void AtualizarFala(DefinicaoDeQuest quest)
+    {
+        if (textoApollo == null) return;
+        int nivel = PedidosDeAjudaApollo.Consultados(quest);
+        var falas = new System.Text.StringBuilder();
+        for (int i = 1; i <= nivel; i++)
+            falas.AppendLine($"<b>Apollo · {i}/3</b>   {GuiaApollo.Falar(quest, i)}");
+        textoApollo.text = falas.ToString().TrimEnd();
+    }
 
     void Start()
     {
         if (botaoVoltar != null) botaoVoltar.onClick.AddListener(Fechar);
-        if (painel != null) painel.SetActive(false);
+        if (painel != null && painel != gameObject) painel.SetActive(false);
     }
 
     void OnEnable()
@@ -67,6 +94,7 @@ public class QuestUIManager : MonoBehaviour
         // (o Unity só recalcula layout em objetos ativos). Mesma correção
         // documentada em BagUIManager.Mostrar.
         if (painel != null) painel.SetActive(true);
+        if (botaoConversar != null) botaoConversar.Select();
 
         GerenciadorDeQuests.AtualizarQuestsAutomaticas();
         AtualizarTudo();
@@ -102,13 +130,28 @@ public class QuestUIManager : MonoBehaviour
             return;
         }
 
-        foreach (Transform filho in painelListaDeQuests) Destroy(filho.gameObject);
+        foreach (Transform filho in painelListaDeQuests)
+        {
+            filho.gameObject.SetActive(false);
+            Destroy(filho.gameObject);
+        }
+
+        var guia = Instantiate(prefabBotaoQuest, painelListaDeQuests);
+        guia.gameObject.SetActive(true);
+        guia.GetComponentInChildren<TextMeshProUGUI>().text = "Orientação de Apollo";
+        guia.onClick.AddListener(() =>
+        {
+            orientacaoSelecionada = true;
+            _selecionada = null;
+            AtualizarDetalhe();
+        });
 
         List<DefinicaoDeQuest> ativas = GerenciadorDeQuests.Ativas();
         List<DefinicaoDeQuest> concluidas = GerenciadorDeQuests.Concluidas();
 
         if (ativas.Count == 0 && concluidas.Count == 0)
         {
+            _selecionada = null;
             CriarCabecalho("Nenhuma missão ainda. Converse com as pessoas.");
             return;
         }
@@ -127,9 +170,10 @@ public class QuestUIManager : MonoBehaviour
             foreach (DefinicaoDeQuest q in Ordenar(concluidas)) CriarBotao(q, ativa: false);
         }
 
-        if (string.IsNullOrEmpty(_selecionada) && ativas.Count > 0)
+        if (!orientacaoSelecionada && !ativas.Exists(q => q.Id == _selecionada) &&
+            !concluidas.Exists(q => q.Id == _selecionada))
         {
-            _selecionada = Ordenar(ativas)[0].Id;
+            _selecionada = Ordenar(ativas.Count > 0 ? ativas : concluidas)[0].Id;
         }
     }
 
@@ -168,6 +212,7 @@ public class QuestUIManager : MonoBehaviour
         string idCapturado = q.Id;
         botao.onClick.AddListener(() =>
         {
+            orientacaoSelecionada = false;
             _selecionada = idCapturado;
             AtualizarDetalhe();
         });
@@ -177,10 +222,13 @@ public class QuestUIManager : MonoBehaviour
     {
         DefinicaoDeQuest q = CatalogoDeQuests.Obter(_selecionada);
 
+        AtualizarFala(q);
+        var rolagem = textoApollo != null ? textoApollo.GetComponentInParent<ScrollRect>() : null;
+        if (rolagem != null) rolagem.verticalNormalizedPosition = 1f;
         if (q == null)
         {
-            DefinirTexto(textoTitulo, "");
-            DefinirTexto(textoResumo, "Selecione uma missão.");
+            DefinirTexto(textoTitulo, "Orientação de Apollo");
+            DefinirTexto(textoResumo, "Chame Apollo para descobrir o próximo passo.");
             DefinirTexto(textoObjetivos, "");
             DefinirTexto(textoRecompensas, "");
             DefinirTexto(textoCuriosidade, "");

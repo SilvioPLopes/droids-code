@@ -4,6 +4,8 @@ O jogo cadastra **dez puzzles** de terminal. Cada um vincula uma situação do m
 
 **Disponibilidade:** cadastro é diferente de montagem na cena. A casa inicial tem contrato próprio para o puzzle da água. Os demais registros podem exigir integração ou percurso ainda em desenvolvimento.
 
+Ao executar, o jogo confere os valores de saída e acompanha as etapas pedidas. Nos exercícios de repetição, atualize a variável indicada durante o laço. Nos exercícios de decisão, marque o sinal de conclusão quando a condição for satisfeita. No terminal de um puzzle, execute o programa completo em cada tentativa.
+
 ## Catálogo
 
 | Desafio | Conceito trabalhado |
@@ -28,7 +30,7 @@ O valor não muda sozinho. Faz ele subir de dez em dez até encher — cem.
 
 **Condições cadastradas:**
 
-- `nivel_agua`: maior ou igual a `100`
+- `nivel_agua`: igual a `100`
 
 
 ## Painel de energia da Cratera
@@ -39,7 +41,7 @@ Carrega a energia até cinquenta e SÓ ENTÃO marca porta_aberta = 1. Se marcar 
 
 **Condições cadastradas:**
 
-- `energia`: maior ou igual a `50`
+- `energia`: igual a `50`
 - `porta_aberta`: igual a `1`
 
 
@@ -51,7 +53,7 @@ Cada peça pesa 7. Empilha até o peso total passar de 70, e me diz em quantas p
 
 **Condições cadastradas:**
 
-- `total`: maior que `70`
+- `total`: igual a `77`
 - `quantas`: igual a `11`
 
 
@@ -63,7 +65,7 @@ O filtro tem 60 de resíduo. Cada purga tira 8. Purga até sobrar menos que 8 e 
 
 **Condições cadastradas:**
 
-- `residuo`: Menor `8`
+- `residuo`: igual a `4`
 - `pronto`: igual a `1`
 
 
@@ -87,8 +89,8 @@ Lê minha força com droid.obterAtributo("For") e guarda em forca_lida. Depois g
 
 **Condições cadastradas:**
 
-- `forca_lida`: maior que `0`
-- `previsao`: maior que `0`
+- `forca_lida`: força devolvida pela API nesta tentativa
+- `previsao`: dobro da força lida
 
 
 ## Janela da patrulha
@@ -100,6 +102,7 @@ A patrulha passa a cada 12 minutos e leva 4 pra sumir de vista. Avança o relóg
 **Condições cadastradas:**
 
 - `relogio`: igual a `24`
+- `espera`: pelo menos `4`
 - `seguro`: igual a `1`
 
 
@@ -124,7 +127,7 @@ Vinte peças numeradas de 1 a 20. Peça de número par vai pra reaproveitar, ím
 
 - `reaproveitar`: igual a `10`
 - `fundir`: igual a `10`
-- `peca`: maior que `20`
+- `peca`: igual a `21`
 
 
 ## Sintonia da antena

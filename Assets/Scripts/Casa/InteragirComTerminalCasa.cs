@@ -26,6 +26,12 @@ namespace DroidsCode.Casa
 
         private bool _playerPorPerto;
         private bool _bloqueadoNoFrameAnterior;
+        public static bool GeradorVisitado { get; private set; }
+
+        void Awake()
+        {
+            if (gameObject.scene.name == "CasaLip") GeradorVisitado = false;
+        }
 
         void OnEnable()
         {
@@ -53,6 +59,8 @@ namespace DroidsCode.Casa
                 podeAbrir)
             {
                 terminal.Abrir();
+                if (gameObject.scene.name == "CasaLip" && terminal.EstaAberto)
+                    GeradorVisitado = true;
             }
         }
 

@@ -349,6 +349,8 @@ namespace DroidsCode.Scripting
         }
 
         // Ex. Lua: droid.obterAtributo("For") -- leitura pura, nao gasta pontos
+        internal int? ForcaLidaNaTentativa { get; set; }
+
         public int ObterAtributo(string nomeAtributo)
         {
             if (!System.Enum.TryParse(nomeAtributo, ignoreCase: true, out TipoAtributo atributo))
@@ -357,7 +359,9 @@ namespace DroidsCode.Scripting
                 return 0;
             }
 
-            return _droid.ObterTotal(atributo);
+            int valor = _droid.ObterTotal(atributo);
+            if (atributo == TipoAtributo.For) ForcaLidaNaTentativa = valor;
+            return valor;
         }
 
         // Ex. Lua: droid.listarTecnicas()

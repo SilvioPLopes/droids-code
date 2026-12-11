@@ -69,6 +69,7 @@ public class MenuMundoManager : MonoBehaviour
     private SalvamentoJson Salvamento => _salvamento ?? (_salvamento = new SalvamentoJson());
     private bool _inicializado;
     private bool _aberto;
+    private QuestUIManager diario;
 
     // NOVO (13/09/2026): true enquanto Status ou Terminal estiverem abertos
     // por cima do Menu do Mundo. Update() ignora Escape nesse período, pra
@@ -129,7 +130,11 @@ public class MenuMundoManager : MonoBehaviour
         if (botaoTerminal != null) botaoTerminal.onClick.AddListener(AoClicarTerminal);
         if (botaoBag != null) botaoBag.onClick.AddListener(AoClicarBag);
         if (botaoDroid != null) botaoDroid.onClick.AddListener(AoClicarDroid);
-        if (botaoOpcoes != null) botaoOpcoes.onClick.AddListener(() => MostrarAviso("Opções"));
+        if (botaoOpcoes != null)
+        {
+            DiarioDoMundo.RotularEntrada(botaoOpcoes);
+            botaoOpcoes.onClick.AddListener(AbrirDiario);
+        }
         if (botaoSalvar != null) botaoSalvar.onClick.AddListener(AoClicarSalvar);
         if (botaoCarregar != null) botaoCarregar.onClick.AddListener(AoClicarCarregar);
         if (botaoVoltar != null) botaoVoltar.onClick.AddListener(Fechar);
@@ -167,6 +172,11 @@ public class MenuMundoManager : MonoBehaviour
 
     void Update()
     {
+        if (_aberto && !_outroPainelAberto && Input.GetKeyDown(KeyCode.J))
+        {
+            AbrirDiario();
+            return;
+        }
         if (!Input.GetKeyDown(teclaDeAbertura)) return;
 
         if (_outroPainelAberto)
@@ -222,6 +232,24 @@ public class MenuMundoManager : MonoBehaviour
 
     // NOVO (13/09/2026): substitui a lambda antiga do botaoStatus — agora
     // esconde o painel do Menu do Mundo antes de mostrar o Status.
+    void AbrirDiario()
+    {
+        if (!_aberto || _outroPainelAberto || painelMenu == null) return;
+        if (diario == null)
+        {
+            diario = DiarioDoMundo.Montar(painelMenu.GetComponentInParent<Canvas>().transform);
+            diario.AoFechar += () =>
+            {
+                AoFecharOutroPainel();
+                if (_aberto && botaoOpcoes != null) botaoOpcoes.Select();
+            };
+        }
+        _outroPainelAberto = true;
+        _fecharPainelAtual = diario.Fechar;
+        painelMenu.SetActive(false);
+        diario.Mostrar();
+    }
+
     void AoClicarStatus()
     {
         Inicializar();

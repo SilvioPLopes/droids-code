@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Text;
 using UnityEngine;
 using UnityEngine.UI;
@@ -78,6 +78,7 @@ public class TerminalUIManager : MonoBehaviour
     private bool inicializado;
     private bool aberto;
     private string idDoContextoPuzzle;
+    public string IdDoContextoPuzzle => idDoContextoPuzzle;
     private string codigoEmExecucao;
     private readonly HashSet<string> contextosApresentados = new HashSet<string>();
 
@@ -275,7 +276,14 @@ public class TerminalUIManager : MonoBehaviour
         EstadoVisual = EstadoDoTerminal.Executando;
         if (botaoExecutar != null) botaoExecutar.interactable = false;
         if (depuracaoAtiva) AdicionarLinhaDeLog("[Depuração] Iniciando execução.");
-        runner.IniciarExecucao(codigo, new LimitesDeExecucao());
+        bool avaliarPuzzle = CatalogoDePuzzles.Obter(idDoContextoPuzzle) != null;
+        if (!avaliarPuzzle && AoExecutarCodigo != null)
+            foreach (var inscrito in AoExecutarCodigo.GetInvocationList())
+                if (inscrito.Target is VerificadorDePuzzle v && !v.Resolvido && CatalogoDePuzzles.Obter(v.idDoPuzzle) != null)
+                { avaliarPuzzle = true; break; }
+        var limites = new LimitesDeExecucao();
+        if (avaliarPuzzle) runner.IniciarExecucaoDePuzzle(codigo, limites, novaTentativa: !string.IsNullOrEmpty(idDoContextoPuzzle));
+        else runner.IniciarExecucao(codigo, limites);
         // Parsing/validação podem encerrar sem nenhuma retomada.
         if (runner.EstadoAtual != EstadoExecucao.Executando) ApresentarResultado();
     }
