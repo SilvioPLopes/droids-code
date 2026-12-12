@@ -160,6 +160,23 @@ namespace DroidsCode.Scripting
             return null;
         }
 
+        public string DescreverVariavel(string nome)
+        {
+            if (_vm == null || EstadoAtual != EstadoExecucao.Concluida) return nome + " = indisponível";
+            var valor = _progresso?.Ler(nome) ?? _vm.Globals.Get(nome);
+            string texto;
+            switch (valor.Type)
+            {
+                case DataType.Nil: case DataType.Void: texto = "nil"; break;
+                case DataType.Number: texto = valor.Number.ToString(System.Globalization.CultureInfo.InvariantCulture); break;
+                case DataType.String: texto = "\"" + valor.String + "\""; break;
+                case DataType.Boolean: texto = valor.Boolean ? "true" : "false"; break;
+                default: texto = "(" + valor.Type + ")"; break;
+            }
+            if (texto.Length > 512) texto = texto.Substring(0, 512) + "…";
+            return nome + " = " + texto;
+        }
+
         public double? ObterVariavelNumerica(string nomeDaVariavel)
         {
             // Não expor atribuições parciais aos verificadores de vitória.

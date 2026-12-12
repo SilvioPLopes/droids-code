@@ -1,0 +1,1118 @@
+fileFormatVersion: 2
+guid: 3f3ff3ce872319f4e9f00d5e3026d570
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5507058919784882098
+    second: BotaoIlustrado_0
+  - first:
+      213: -1818004844862119403
+    second: BotaoIlustrado_1
+  - first:
+      213: 5289300936392995494
+    second: BotaoIlustrado_2
+  - first:
+      213: -6366597247696982399
+    second: BotaoIlustrado_3
+  - first:
+      213: -5983838487111907638
+    second: BotaoIlustrado_4
+  - first:
+      213: 798214976355313443
+    second: BotaoIlustrado_5
+  - first:
+      213: 46526445908120690
+    second: BotaoIlustrado_6
+  - first:
+      213: 6509339814225333082
+    second: BotaoIlustrado_7
+  - first:
+      213: 9177535744088734149
+    second: BotaoIlustrado_8
+  - first:
+      213: -4903529671061083654
+    second: BotaoIlustrado_9
+  - first:
+      213: -5124699468844939198
+    second: BotaoIlustrado_10
+  - first:
+      213: 1643255472171976424
+    second: BotaoIlustrado_11
+  - first:
+      213: -3301731460272580433
+    second: BotaoIlustrado_12
+  - first:
+      213: 1024776993465212016
+    second: BotaoIlustrado_13
+  - first:
+      213: -4015979204089794235
+    second: BotaoIlustrado_14
+  - first:
+      213: 7024447562594395494
+    second: BotaoIlustrado_15
+  - first:
+      213: -8345683124944436325
+    second: BotaoIlustrado_16
+  - first:
+      213: -5940781970355654530
+    second: BotaoIlustrado_17
+  - first:
+      213: -4982070411612446319
+    second: BotaoIlustrado_18
+  - first:
+      213: -5493426875004375052
+    second: BotaoIlustrado_19
+  - first:
+      213: 6656572043706978408
+    second: BotaoIlustrado_20
+  - first:
+      213: 4937143717303905784
+    second: BotaoIlustrado_21
+  - first:
+      213: -8782646581537861609
+    second: BotaoIlustrado_22
+  - first:
+      213: 4647506116994324333
+    second: BotaoIlustrado_23
+  - first:
+      213: 1430708679592256523
+    second: BotaoIlustrado_24
+  - first:
+      213: 1325803506825112970
+    second: BotaoIlustrado_25
+  - first:
+      213: 5063791155680565107
+    second: BotaoIlustrado_26
+  - first:
+      213: -700211318611701032
+    second: BotaoIlustrado_27
+  - first:
+      213: 6428569331417524774
+    second: BotaoIlustrado_28
+  - first:
+      213: 7007776241096211248
+    second: BotaoIlustrado_29
+  - first:
+      213: 1134472326769967670
+    second: BotaoIlustrado_30
+  - first:
+      213: -5320725162664091004
+    second: BotaoIlustrado_31
+  - first:
+      213: -8360143562126032580
+    second: BotaoIlustrado_32
+  - first:
+      213: -4375049589897131809
+    second: BotaoIlustrado_33
+  - first:
+      213: -3715681210246717427
+    second: BotaoIlustrado_34
+  - first:
+      213: 1121629249649269325
+    second: BotaoIlustrado_35
+  - first:
+      213: 8165939168013217849
+    second: BotaoIlustrado_36
+  - first:
+      213: 876365281536679279
+    second: BotaoIlustrado_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BotaoIlustrado_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2172
+        height: 701
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e406311171ff293b0800000000000000
+      internalID: -5507058919784882098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_1
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 648
+        width: 98
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512ed0ec93625c6e0800000000000000
+      internalID: -1818004844862119403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_2
+      rect:
+        serializedVersion: 2
+        x: 997
+        y: 87
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a278df7d2f576940800000000000000
+      internalID: 5289300936392995494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_3
+      rect:
+        serializedVersion: 2
+        x: 1371
+        y: 58
+        width: 6
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18eaa0fe88d45a7a0800000000000000
+      internalID: -6366597247696982399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_4
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 31
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac64266899225fca0800000000000000
+      internalID: -5983838487111907638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_5
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 17
+        width: 17
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3272e08ba44d31b00800000000000000
+      internalID: 798214976355313443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_6
+      rect:
+        serializedVersion: 2
+        x: 458
+        y: 33
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 274d3095e8b45a000800000000000000
+      internalID: 46526445908120690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_7
+      rect:
+        serializedVersion: 2
+        x: 1279
+        y: 31
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5b4535b212d55a50800000000000000
+      internalID: 6509339814225333082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_8
+      rect:
+        serializedVersion: 2
+        x: 1365
+        y: 25
+        width: 26
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c9fbd372282d5f70800000000000000
+      internalID: 9177535744088734149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_9
+      rect:
+        serializedVersion: 2
+        x: 1389
+        y: 29
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af9e0d28eb923fbb0800000000000000
+      internalID: -4903529671061083654
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_10
+      rect:
+        serializedVersion: 2
+        x: 1721
+        y: 32
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2484dd22cf861e8b0800000000000000
+      internalID: -5124699468844939198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_11
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 33
+        width: 9
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e6070645240ec610800000000000000
+      internalID: 1643255472171976424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_12
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 29
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa898beeab4ed22d0800000000000000
+      internalID: -3301731460272580433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_13
+      rect:
+        serializedVersion: 2
+        x: 2019
+        y: 35
+        width: 11
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07c9c7dfe3db83e00800000000000000
+      internalID: 1024776993465212016
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_14
+      rect:
+        serializedVersion: 2
+        x: 2021
+        y: 27
+        width: 27
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5413fd201306448c0800000000000000
+      internalID: -4015979204089794235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_15
+      rect:
+        serializedVersion: 2
+        x: 2049
+        y: 15
+        width: 17
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6652ccf47d9db7160800000000000000
+      internalID: 7024447562594395494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_16
+      rect:
+        serializedVersion: 2
+        x: 265
+        y: 17
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9307b94a6d2e2c80800000000000000
+      internalID: -8345683124944436325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_17
+      rect:
+        serializedVersion: 2
+        x: 354
+        y: 22
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e70f7e8064a1e8da0800000000000000
+      internalID: -5940781970355654530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_18
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 15
+        width: 28
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1912bd55b512cdab0800000000000000
+      internalID: -4982070411612446319
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_19
+      rect:
+        serializedVersion: 2
+        x: 1156
+        y: 17
+        width: 22
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ffa7c3dc5d63c3b0800000000000000
+      internalID: -5493426875004375052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_20
+      rect:
+        serializedVersion: 2
+        x: 1269
+        y: 15
+        width: 33
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86053f67105e06c50800000000000000
+      internalID: 6656572043706978408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_21
+      rect:
+        serializedVersion: 2
+        x: 1382
+        y: 19
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fd63f28d02448440800000000000000
+      internalID: 4937143717303905784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_22
+      rect:
+        serializedVersion: 2
+        x: 1990
+        y: 27
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71013af6775cd1680800000000000000
+      internalID: -8782646581537861609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_23
+      rect:
+        serializedVersion: 2
+        x: 1990
+        y: 15
+        width: 12
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d67d6ea90324f7040800000000000000
+      internalID: 4647506116994324333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_24
+      rect:
+        serializedVersion: 2
+        x: 54
+        y: 15
+        width: 17
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b042a20c6f5ead310800000000000000
+      internalID: 1430708679592256523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_25
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 15
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8d274ad343366210800000000000000
+      internalID: 1325803506825112970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_26
+      rect:
+        serializedVersion: 2
+        x: 328
+        y: 17
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 377da1b1a33364640800000000000000
+      internalID: 5063791155680565107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_27
+      rect:
+        serializedVersion: 2
+        x: 479
+        y: 15
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d2117ef3895846f0800000000000000
+      internalID: -700211318611701032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_28
+      rect:
+        serializedVersion: 2
+        x: 589
+        y: 18
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 62aac153fbdd63950800000000000000
+      internalID: 6428569331417524774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_29
+      rect:
+        serializedVersion: 2
+        x: 744
+        y: 15
+        width: 27
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03b36fbcc5f904160800000000000000
+      internalID: 7007776241096211248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_30
+      rect:
+        serializedVersion: 2
+        x: 847
+        y: 17
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63282ac02947ebf00800000000000000
+      internalID: 1134472326769967670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_31
+      rect:
+        serializedVersion: 2
+        x: 1301
+        y: 17
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 482aceba7acf826b0800000000000000
+      internalID: -5320725162664091004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_32
+      rect:
+        serializedVersion: 2
+        x: 1398
+        y: 15
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c31853469bdcafb80800000000000000
+      internalID: -8360143562126032580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_33
+      rect:
+        serializedVersion: 2
+        x: 1727
+        y: 15
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd88677f393b843c0800000000000000
+      internalID: -4375049589897131809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_34
+      rect:
+        serializedVersion: 2
+        x: 1780
+        y: 13
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d00a6a430af3f6cc0800000000000000
+      internalID: -3715681210246717427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_35
+      rect:
+        serializedVersion: 2
+        x: 2065
+        y: 17
+        width: 12
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4a58032cd3d09f00800000000000000
+      internalID: 1121629249649269325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_36
+      rect:
+        serializedVersion: 2
+        x: 2075
+        y: 17
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 93070e6886e335170800000000000000
+      internalID: 8165939168013217849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BotaoIlustrado_37
+      rect:
+        serializedVersion: 2
+        x: 2079
+        y: 15
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6d9a739499792c00800000000000000
+      internalID: 876365281536679279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BotaoIlustrado_0: -5507058919784882098
+      BotaoIlustrado_1: -1818004844862119403
+      BotaoIlustrado_10: -5124699468844939198
+      BotaoIlustrado_11: 1643255472171976424
+      BotaoIlustrado_12: -3301731460272580433
+      BotaoIlustrado_13: 1024776993465212016
+      BotaoIlustrado_14: -4015979204089794235
+      BotaoIlustrado_15: 7024447562594395494
+      BotaoIlustrado_16: -8345683124944436325
+      BotaoIlustrado_17: -5940781970355654530
+      BotaoIlustrado_18: -4982070411612446319
+      BotaoIlustrado_19: -5493426875004375052
+      BotaoIlustrado_2: 5289300936392995494
+      BotaoIlustrado_20: 6656572043706978408
+      BotaoIlustrado_21: 4937143717303905784
+      BotaoIlustrado_22: -8782646581537861609
+      BotaoIlustrado_23: 4647506116994324333
+      BotaoIlustrado_24: 1430708679592256523
+      BotaoIlustrado_25: 1325803506825112970
+      BotaoIlustrado_26: 5063791155680565107
+      BotaoIlustrado_27: -700211318611701032
+      BotaoIlustrado_28: 6428569331417524774
+      BotaoIlustrado_29: 7007776241096211248
+      BotaoIlustrado_3: -6366597247696982399
+      BotaoIlustrado_30: 1134472326769967670
+      BotaoIlustrado_31: -5320725162664091004
+      BotaoIlustrado_32: -8360143562126032580
+      BotaoIlustrado_33: -4375049589897131809
+      BotaoIlustrado_34: -3715681210246717427
+      BotaoIlustrado_35: 1121629249649269325
+      BotaoIlustrado_36: 8165939168013217849
+      BotaoIlustrado_37: 876365281536679279
+      BotaoIlustrado_4: -5983838487111907638
+      BotaoIlustrado_5: 798214976355313443
+      BotaoIlustrado_6: 46526445908120690
+      BotaoIlustrado_7: 6509339814225333082
+      BotaoIlustrado_8: 9177535744088734149
+      BotaoIlustrado_9: -4903529671061083654
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

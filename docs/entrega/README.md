@@ -1,11 +1,15 @@
 # DroidsCode — entregas e backlog
 
-Atualizado em 14/11/2026. Organização retrospectiva baseada nos planos e nas evidências do repositório.
+Estado vigente e próximo recorte em [plano de desenvolvimento — 12/12/2026](../plano-desenvolvimento.md#estado-atual--12122026). O aceite recente do terminal está no [plano da tarefa](../planos-implementacao/2026-12-11-terminal-paineis-dinamicos.md). As contagens e listas históricas abaixo não representam o estado atual de cada implementação.
+
+As listas de entregas e prioridades abaixo registram o levantamento de 14/11/2026. Para saber o que está em execução, consulte a [sprint atual no GitHub Projects](https://github.com/users/SilvioPLopes/projects/1/views/1).
 
 **29 cartões registrados: 12 entregas desenvolvidas e 17 itens de backlog.** As entregas encerradas representam o escopo de implementação descrito em cada cartão; não significam aprovação visual global nem testes de usabilidade realizados.
 
 ## Documentos para entrega
 
+- [Matrizes de desenvolvimento — experiência de jogo, partidas, sessões de agente e documentação](Matrizes_Desenvolvimento_DroidsCode.xlsx)
+- [Plano da próxima versão e publicação da demo web](../planos-implementacao/2026-12-03-proxima-versao-e-publicacao-web.md)
 - [Matriz editável — 60 tarefas e 14 entregas de gestão](Matriz_Ampliada_DroidsCode.xlsx)
 - [Plano de usabilidade e gestão](Plano_Usabilidade_e_Gestao_DroidsCode.md)
 - [Catálogo de tarefas em CSV](Catalogo_Usabilidade_DroidsCode.csv)
@@ -76,7 +80,7 @@ A planilha é complementar. A matriz original continua preservada e aguarda disp
 - [Backlog aberto](https://github.com/SilvioPLopes/droids-code/issues?q=is%3Aissue%20is%3Aopen)
 - [Entregas encerradas](https://github.com/SilvioPLopes/droids-code/issues?q=is%3Aissue%20is%3Aclosed)
 
-Os cartões já existem como issues. O quadro visual do GitHub Projects ainda não foi criado: o conector disponível não expõe edição de Projects e o navegador interno abriu o GitHub sem sessão autenticada. A autorização do conector do GitHub não autentica automaticamente esse navegador. Nenhuma permissão foi ampliada.
+O [cronograma do projeto](https://github.com/users/SilvioPLopes/projects/1/views/4) organiza as issues por iteração. Em 26/11, o cartão [#28](https://github.com/SilvioPLopes/droids-code/issues/28) foi movido para a iteração de 15 a 28/11 para preparar a demo web no itch.io.
 
 A publicação inicial dos quatro documentos está no commit [b5bc6e2](https://github.com/SilvioPLopes/droids-code/commit/b5bc6e21be35dc8aba1cd940011954719f16f6f7). Nenhum código de gameplay, cena ou save foi alterado nesta organização.
 

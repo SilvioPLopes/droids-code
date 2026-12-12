@@ -12,6 +12,8 @@ Shader "DroidsCode/Tutorial/FundoTranslucido"
             #pragma fragment frag
             #include "UnityCG.cginc"
 
+            sampler2D _MainTex;
+
             fixed4 frag(v2f_img input) : SV_Target
             {
                 fixed4 cor = tex2D(_MainTex, input.uv);

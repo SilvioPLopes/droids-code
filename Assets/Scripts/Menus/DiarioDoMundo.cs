@@ -18,39 +18,55 @@ internal static class DiarioDoMundo
         raiz.gameObject.AddComponent<Image>().color = new Color(.055f, .10f, .09f, 1);
         var diario = raiz.gameObject.AddComponent<QuestUIManager>();
         diario.painel = raiz.gameObject;
-        var titulo = Texto(Area("Cabeçalho", raiz, .04f, .86f, .68f, .98f), 32);
+        var superficie = Area("Moldura", raiz);
+        var sprite = Resources.Load<Sprite>("Diario/Fundo");
+        if (sprite != null)
+        {
+            var proporcao = superficie.gameObject.AddComponent<AspectRatioFitter>();
+            proporcao.aspectMode = AspectRatioFitter.AspectMode.FitInParent;
+            proporcao.aspectRatio = sprite.rect.width / sprite.rect.height;
+            var arte = superficie.gameObject.AddComponent<Image>();
+            arte.sprite = sprite;
+            arte.raycastTarget = false;
+        }
+        var titulo = Texto(Area("Cabeçalho", superficie, .29f, .92f, .71f, .98f), 42);
+        titulo.alignment = TextAlignmentOptions.Center;
+        titulo.enableAutoSizing = true;
+        titulo.fontSizeMin = 24;
+        titulo.fontSizeMax = 42;
         titulo.text = "Diário de missões";
-        var lista = ColunaComRolagem(raiz, "Missões", .04f, .38f);
-        var detalhe = ColunaComRolagem(raiz, "Detalhes", .42f, .96f);
+        var lista = ColunaComRolagem(superficie, "Missões", .04f, .28f);
+        var detalhe = ColunaComRolagem(superficie, "Detalhes", .31f, .96f);
         diario.painelListaDeQuests = lista;
-        diario.prefabBotaoQuest = Botao(Area("Modelo de missão", raiz), "");
+        diario.prefabBotaoQuest = Botao(Area("Modelo de missão", superficie), "");
         diario.prefabBotaoQuest.gameObject.SetActive(false);
-        diario.textoTitulo = Texto(Area("Título", detalhe), 24);
-        diario.textoResumo = Texto(Area("Resumo", detalhe), 18);
-        diario.textoObjetivos = Texto(Area("Objetivos", detalhe), 18);
-        diario.textoRecompensas = Texto(Area("Recompensas", detalhe), 16);
-        diario.textoCuriosidade = Texto(Area("Curiosidade", detalhe), 16);
-        diario.textoApollo = Texto(Area("Dicas consultadas", detalhe), 19);
-        diario.botaoVoltar = Botao(Area("Voltar", raiz, .04f, .025f, .32f, .13f), "Voltar");
-        diario.botaoConversar = Botao(Area("Chamar Apollo", raiz, .42f, .025f, .96f, .13f), "Conversar com Apollo");
+        diario.textoTitulo = Texto(Area("Título", detalhe), 36);
+        diario.textoResumo = Texto(Area("Resumo", detalhe), 28);
+        diario.textoObjetivos = Texto(Area("Objetivos", detalhe), 28);
+        diario.textoRecompensas = Texto(Area("Recompensas", detalhe), 26);
+        diario.textoCuriosidade = Texto(Area("Curiosidade", detalhe), 26);
+        diario.textoApollo = Texto(Area("Dicas consultadas", detalhe), 28);
+        diario.botaoVoltar = Botao(Area("Voltar", superficie, .045f, .05f, .187f, .13f), "Voltar", sobreArte: true);
+        diario.botaoConversar = Botao(Area("Chamar Apollo", superficie, .595f, .04f, .955f, .13f), "Pedir dica ao Apollo", sobreArte: true);
         diario.botaoConversar.onClick.AddListener(diario.Conversar);
         return diario;
     }
 
     static RectTransform ColunaComRolagem(Transform pai, string nome, float inicio, float fim)
     {
-        var janela = Area(nome, pai, inicio, .16f, fim, .85f);
-        janela.gameObject.AddComponent<Image>().color = new Color(.08f, .15f, .13f);
+        var janela = Area(nome, pai, inicio, .19f, fim, .88f);
+        janela.gameObject.AddComponent<Image>().color = Color.clear;
         janela.gameObject.AddComponent<RectMask2D>();
         var rolagem = janela.gameObject.AddComponent<ScrollRect>();
         var conteudo = Area("Conteúdo", janela, 0, 1, 1, 1);
         conteudo.pivot = new Vector2(.5f, 1);
         var layout = conteudo.gameObject.AddComponent<VerticalLayoutGroup>();
-        layout.padding = new RectOffset(10, 10, 8, 12);
-        layout.spacing = 8;
+        layout.padding = new RectOffset(12, 12, 12, 16);
+        layout.spacing = 14;
         layout.childControlHeight = true;
         layout.childControlWidth = true;
         layout.childForceExpandHeight = false;
+        layout.childForceExpandWidth = true;
         var ajuste = conteudo.gameObject.AddComponent<ContentSizeFitter>();
         ajuste.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
         rolagem.horizontal = false;
@@ -77,20 +93,33 @@ internal static class DiarioDoMundo
         texto.fontSize = tamanho;
         texto.color = new Color(.96f, .92f, .79f);
         texto.raycastTarget = false;
+        texto.margin = new Vector4(4, 4, 4, 4);
+        texto.textWrappingMode = TextWrappingModes.Normal;
         return texto;
     }
 
-    static Button Botao(RectTransform area, string legenda)
+    static Button Botao(RectTransform area, string legenda, bool sobreArte = false)
     {
         var fundo = area.gameObject.AddComponent<Image>();
-        fundo.color = new Color(.16f, .29f, .24f);
+        fundo.color = new Color(.16f, .29f, .24f, .18f);
         var botao = area.gameObject.AddComponent<Button>();
         botao.targetGraphic = fundo;
-        area.gameObject.AddComponent<LayoutElement>().preferredHeight = 58;
-        var texto = Texto(Area("Legenda", area), 19);
+        if (sobreArte)
+        {
+            fundo.color = Color.white;
+            var cores = botao.colors;
+            cores.normalColor = Color.clear;
+            cores.highlightedColor = new Color(1f, .8f, .4f, .12f);
+            cores.selectedColor = new Color(1f, .8f, .4f, .12f);
+            cores.pressedColor = new Color(1f, .8f, .4f, .22f);
+            botao.colors = cores;
+        }
+        area.gameObject.AddComponent<LayoutElement>().preferredHeight = 112;
+        var texto = Texto(Area("Legenda", area), 28);
         texto.enableAutoSizing = true;
-        texto.fontSizeMin = 12;
-        texto.fontSizeMax = 19;
+        texto.fontSizeMin = 22;
+        texto.fontSizeMax = 28;
+        texto.overflowMode = TextOverflowModes.Ellipsis;
         texto.margin = new Vector4(5, 2, 5, 2);
         texto.text = legenda;
         texto.alignment = TextAlignmentOptions.Center;

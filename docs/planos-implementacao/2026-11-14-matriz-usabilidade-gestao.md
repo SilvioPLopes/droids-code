@@ -1,5 +1,13 @@
 # Ampliação da matriz de usabilidade e organização da entrega
 
+## 30/11/2026 — Matrizes para decidir a próxima versão
+
+O pedido é relacionar os relatos sobre a experiência, as evidências do jogo, o backlog e a capacidade semanal de agentes. O recorte permite acrescentar `docs/entrega/Matrizes_Desenvolvimento_DroidsCode.xlsx`, seu link no `README.md` da entrega e esta seção. A matriz de usabilidade preexistente, o quadro remoto, os arquivos do jogo e a release são fontes de consulta. A nova planilha e o link ainda não existiam. Para reverter, retirar apenas a planilha e os trechos desta rodada, após conferir alterações posteriores.
+
+Aceite: matrizes editáveis de decisão, observação de partida, sessões de agente e destino documental. Associar propostas a um fato, evidência a colher e decisão humana; distinguir tarefa planejada, sessão técnica e partida real. Conferir fontes, capacidade variável, campos de resultado vazios, legibilidade e abertura do XLSX. A discussão antecede qualquer mudança na sprint ou nos arquivos inventariados.
+
+**Fechamento em 03/12.** A [planilha recuperada](../entrega/Matrizes_Desenvolvimento_DroidsCode.xlsx) tem 24.960 bytes e SHA-256 `11144675ebf080b845eb0bf98f9c167c063faa40dff8fda895d511a84b7b1dba`, igual ao exemplar final preparado antes da interrupção. As quatro abas, 16 hiperlinks, filtros e fórmulas de capacidade passaram pela leitura do arquivo salvo. A revisão visual usou as prévias das abas. Os campos de partida aguardam observação real. A missão semanal e a sequência para o itch.io constam no [plano da próxima versão](2026-12-03-proxima-versao-e-publicacao-web.md).
+
 **Estado e data:** em execução, 14/11/2026. Estrutura aprovada pelo usuário nesta conversa; execução direta autorizada.
 **Objetivo:** preservar a matriz anterior e acrescentar catálogo de 60 tarefas fundamentadas no jogo atual, com planejamento de gestão vinculado por IDs e documentação legível no GitHub.
 **Arquivos permitidos:** este plano e arquivos novos em `docs/entrega/`. Fonte original que o usuário colocar nessa pasta será somente lida; nunca sobrescrita. Nenhum objeto Unity autorizado.

@@ -4,7 +4,7 @@ Contrato da cena; o [plano da tarefa](../../planos-implementacao/2026-10-16-corr
 
 - Cena: [CasaLip.unity](../../../Assets/Scenes/CasaLip.unity). Player, Apollo, porta e controlador do puzzle pertencem à cena. A UI pode sobreviver a transições.
 - [ControladorPuzzleAguaCasa](../../../Assets/Scripts/Casa/ControladorPuzzleAguaCasa.cs) coordena `ControlePuzzleAgua`, contexto do terminal e conversa de sucesso.
-- [VerificadorDePuzzle](../../../Assets/Scripts/Verificadores/VerificadorDePuzzle.cs) usa `p_agua_casa`: `nivel_agua >= 100` conclui. Atribuição direta continua aceita; não há comprovação de uso de `while`.
+- [VerificadorDePuzzle](../../../Assets/Scripts/Verificadores/VerificadorDePuzzle.cs) usa `p_agua_casa`: exige `nivel_agua == 100` e as etapas observadas por `ProgressoDePuzzle` durante a tentativa (laço com valores 0, 10, …, 90). Atribuição direta de 100 é rejeitada pela validação pedagógica. Gabarito vigente em `CatalogoDePuzzles.Obter("p_agua_casa").Solucao`; a verificação não depende de `print`.
 - A introdução usa `ato1_falou_apollo_casa`; conclusão usa `ato1_casa_resolvida`. Restaurar conclusão reaplica a porta sem repetir evento, recompensa ou conversa.
 - Após a introdução, outro GatilhoDeDialogo no Apollo usa `casa_apollo_conversa`: “Por que não vamos lá fora?”. Exige a flag da introdução, permite repetição e não grava flag ao terminar. O NpcInterativo genérico do Apollo fica desabilitado; os gatilhos atendem a tecla E com condições complementares.
 - O sucesso usa `CatalogoDeDialogos.CasaPortaApollo` / `casa_porta_apollo`; o controlador aguarda diálogo ocupado sem substituir o callback.

@@ -294,7 +294,10 @@ public static class GerenciadorDeQuests
     public static string DescreverObjetivo(DefinicaoDeQuest q, int indice)
     {
         ObjetivoDeQuest obj = q.Objetivos[indice];
-        int progresso = ProgressoDoObjetivo(q, indice);
+        // A entrega consome itens e zera contadores. O diário conserva o
+        // resultado da missão encerrada; repetíveis ativas usam a nova tentativa.
+        bool encerrada = EstaConcluida(q.Id) && !EstaAtiva(q.Id);
+        int progresso = encerrada ? obj.Quantidade : ProgressoDoObjetivo(q, indice);
         bool completo = progresso >= obj.Quantidade;
 
         string marca = completo ? "[x]" : "[ ]";

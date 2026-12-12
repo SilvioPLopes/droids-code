@@ -94,7 +94,38 @@ public class TerminalUIManager : MonoBehaviour
     // protetora que o ↑ ja tinha, so que generalizada pros dois lados).
     private string textoEsperadoPeloHistorico = "";
 
-    private readonly List<string> linhasDeLog = new List<string>();
+    public event System.Action AoAtualizarTentativa;
+    public IReadOnlyList<TentativaDoTerminal> Tentativas => tentativas;
+    public TentativaDoTerminal UltimaTentativa => tentativas.Count == 0 ? null : tentativas[tentativas.Count - 1];
+    [Min(1)] public int maximoDeTentativas = 20;
+    private readonly List<TentativaDoTerminal> tentativas = new List<TentativaDoTerminal>();
+    private int numeroDaTentativa;
+    private string rascunhoAntesDoHistorico;
+    public bool TemRascunho => rascunhoAntesDoHistorico != null;
+    public bool DiarioVisivel { get; internal set; }
+
+    public void CarregarTentativa(TentativaDoTerminal tentativa)
+    {
+        if (runner == null || runner.EstadoAtual == EstadoExecucao.Executando) return;
+        if (rascunhoAntesDoHistorico == null) rascunhoAntesDoHistorico = campoDeCodigo.text;
+        campoDeCodigo.text = tentativa.Codigo;
+        textoEsperadoPeloHistorico = tentativa.Codigo;
+    }
+
+    public void RestaurarRascunho()
+    {
+        if (rascunhoAntesDoHistorico == null || runner == null || runner.EstadoAtual == EstadoExecucao.Executando) return;
+        campoDeCodigo.text = rascunhoAntesDoHistorico;
+        textoEsperadoPeloHistorico = rascunhoAntesDoHistorico;
+        rascunhoAntesDoHistorico = null;
+    }
+
+    public void FecharConsultaOuTerminal()
+    {
+        var consulta = GetComponent<ConsultaTerminal>();
+        if (consulta != null && consulta.FecharDiario()) return;
+        Fechar();
+    }
 
     private static readonly string TextoAjudaPadrao =
         "COMANDOS DISPONÍVEIS:\n" +
@@ -141,7 +172,7 @@ public class TerminalUIManager : MonoBehaviour
             // Uma única retomada por frame, mesmo sem foco no campo de entrada.
             if (runner.AvancarExecucao() != EstadoExecucao.Executando) ApresentarResultado();
         }
-        if (campoDeCodigo == null || !campoDeCodigo.isFocused) return;
+        if (DiarioVisivel || campoDeCodigo == null || !campoDeCodigo.isFocused) return;
 
         bool ctrlSegurado = Input.GetKey(KeyCode.LeftControl) || Input.GetKey(KeyCode.RightControl);
         if (ctrlSegurado && Input.GetKeyDown(KeyCode.Return))
@@ -211,7 +242,7 @@ public class TerminalUIManager : MonoBehaviour
         aberto = true;
         painelTerminal.SetActive(true);
         GerenciadorDeEstado.Instancia.RegistrarMenuAberto();
-        AdicionarLinhaDeLog("=== Terminal aberto. Digite um comando e clique Executar. ===");
+
 
         if (campoDeCodigo != null)
         {
@@ -224,6 +255,7 @@ public class TerminalUIManager : MonoBehaviour
     {
         if (!aberto) return;
 
+        GetComponent<ConsultaTerminal>()?.FecharDiario();
         CancelarExecucaoAtual();
         aberto = false;
         if (painelTerminal != null) painelTerminal.SetActive(false);
@@ -269,13 +301,10 @@ public class TerminalUIManager : MonoBehaviour
         if (!aberto || runner == null || campoDeCodigo == null || runner.EstadoAtual == EstadoExecucao.Executando) return;
         string codigo = campoDeCodigo.text;
         if (string.IsNullOrWhiteSpace(codigo)) return;
-        // Echo limitado; o código original fica disponível no campo para correção.
-        string resumo = codigo.Length <= 512 ? codigo : codigo.Substring(0, 512) + "…";
-        AdicionarLinhaDeLog($"> {resumo.Replace("\n", " / ")}");
         codigoEmExecucao = codigo;
         EstadoVisual = EstadoDoTerminal.Executando;
         if (botaoExecutar != null) botaoExecutar.interactable = false;
-        if (depuracaoAtiva) AdicionarLinhaDeLog("[Depuração] Iniciando execução.");
+
         bool avaliarPuzzle = CatalogoDePuzzles.Obter(idDoContextoPuzzle) != null;
         if (!avaliarPuzzle && AoExecutarCodigo != null)
             foreach (var inscrito in AoExecutarCodigo.GetInvocationList())
@@ -295,29 +324,41 @@ public class TerminalUIManager : MonoBehaviour
         EstadoVisual = resultado.Sucesso || resultado.Estado == EstadoExecucao.Cancelada
             ? EstadoDoTerminal.Pronto : EstadoDoTerminal.Erro;
         if (botaoExecutar != null) botaoExecutar.interactable = true;
-        foreach (string linha in api.ObterLogDaSessao()) AdicionarLinhaDeLog(linha);
-        if (resultado.Sucesso)
+        string codigo = codigoEmExecucao;
+        codigoEmExecucao = null;
+        if (codigo == null) return;
+        var variaveis = new StringBuilder();
+        var puzzle = CatalogoDePuzzles.Obter(idDoContextoPuzzle);
+        if (puzzle != null)
+            foreach (var item in puzzle.Verificacoes)
+                variaveis.AppendLine(runner.DescreverVariavel(item.Variavel));
+        string saida = string.Join("\n", api.ObterLogDaSessao());
+        if (!resultado.Sucesso)
+            saida = string.IsNullOrEmpty(saida) ? MensagemDeErro(resultado.MensagemErro) : saida + "\n\n" + MensagemDeErro(resultado.MensagemErro);
+        var registro = new TentativaDoTerminal
         {
-            if (api.ObterLogDaSessao().Count == 0) AdicionarLinhaDeLog("(código executado, nenhuma saída)");
-        }
-        else
-        {
-            AdicionarLinhaDeLog(resultado.ErroDeLua ? $"ERRO: {resultado.MensagemErro}" : resultado.MensagemErro);
-            if (mostrarDicasDoApollo && resultado.ErroDeLua)
-            {
-                string linhaDoErro = ApolloDica.ExtrairLinha(resultado.MensagemErro);
-                string dica = ApolloDica.Traduzir(resultado.MensagemErro);
-                AdicionarLinhaDeLog(string.IsNullOrEmpty(linhaDoErro) ? dica : $"{dica} {linhaDoErro}");
-            }
-        }
-        if (depuracaoAtiva) AdicionarLinhaDeLog("[Depuração] Resultado: " + resultado.Estado);
-        if (codigoEmExecucao != null)
-        {
-            AdicionarAoHistorico(codigoEmExecucao);
-            codigoEmExecucao = null;
-        }
+            Numero = ++numeroDaTentativa,
+            Contexto = idDoContextoPuzzle ?? "",
+            Codigo = codigo,
+            Estado = resultado.Sucesso ? "Execução concluída" : resultado.Estado.ToString(),
+            Saida = saida,
+            Variaveis = variaveis.Length == 0 ? "Terminal livre — consulte valores usando print()." : variaveis.ToString(),
+            ExibirSaida = !resultado.Sucesso || !string.IsNullOrEmpty(saida)
+        };
+        tentativas.Add(registro);
+        while (tentativas.Count > Mathf.Max(1, maximoDeTentativas)) tentativas.RemoveAt(0);
+        AdicionarAoHistorico(codigo);
         AtualizarPontos();
         if (resultado.Sucesso) AoExecutarCodigo?.Invoke();
+        AoAtualizarTentativa?.Invoke();
+    }
+
+    private static string MensagemDeErro(string mensagem)
+    {
+        if (string.IsNullOrEmpty(mensagem)) return "Execução interrompida.";
+        var local = System.Text.RegularExpressions.Regex.Match(mensagem,
+            @"chunk_[^:]*:\((\d+)(?:,[^)]+)?\):\s*(.*)", System.Text.RegularExpressions.RegexOptions.Singleline);
+        return local.Success ? "Linha " + local.Groups[1].Value + " — " + local.Groups[2].Value : mensagem;
     }
 
     void CancelarExecucaoAtual()
@@ -349,6 +390,7 @@ public class TerminalUIManager : MonoBehaviour
     void AdicionarAoHistorico(string codigo)
     {
         historicoDeComandos.Add(codigo);
+        while (historicoDeComandos.Count > Mathf.Max(1, maximoDeTentativas)) historicoDeComandos.RemoveAt(0);
         indiceHistorico = historicoDeComandos.Count; // volta pra posicao "livre"
         textoEsperadoPeloHistorico = campoDeCodigo != null ? campoDeCodigo.text : "";
     }
@@ -379,7 +421,7 @@ public class TerminalUIManager : MonoBehaviour
     void AtualizarPontos()
     {
         if (textoPontos == null || droid == null) return;
-        textoPontos.text = $"Pontos disponíveis: {droid.Pontos.PontosDisponiveis}";
+        textoPontos.text = $"{droid.Pontos.PontosDisponiveis} pontos";
     }
 
     // NOVO: ponto de entrada publico pra scripts de FORA do terminal (ex:
@@ -387,52 +429,13 @@ public class TerminalUIManager : MonoBehaviour
     // fala do Apollo configurado no Inspector) escreverem uma linha no log
     // sem duplicar a logica de buffer/scroll. So repassa pro metodo interno
     // -- faltava exatamente este metodo, causava o CS1061.
-    public void EscreverNoLog(string linha) => AdicionarLinhaDeLog(linha);
-
-    void AdicionarLinhaDeLog(string linha)
+    public void EscreverNoLog(string linha)
     {
-        Debug.Log($"[Terminal] {linha}"); // TEMPORARIO — remover depois que a UI estiver legivel
-
-        linhasDeLog.Add(linha);
-
-        while (linhasDeLog.Count > maximoDeLinhasDeLog)
-        {
-            linhasDeLog.RemoveAt(0);
-        }
-
-        if (textoSaida != null)
-        {
-            var sb = new StringBuilder();
-            foreach (string l in linhasDeLog)
-            {
-                sb.AppendLine(l);
-            }
-            textoSaida.text = sb.ToString();
-        }
-
-        // CORRECAO (12/09/2026): scrollRectSaida.verticalNormalizedPosition = 0f
-        // direto aqui ia pro fim de um tamanho de conteudo DESATUALIZADO --
-        // o Unity so recalcula a altura real do texto (Content) um frame
-        // depois da mudanca, entao a régua do scroll mirava no fim antigo, nao
-        // no fim de verdade. Sintoma: precisar arrastar manualmente pra achar
-        // a mensagem nova. Corrigido rodando a rolagem numa coroutine que
-        // espera o fim do frame antes de mover o scroll (ver
-        // RolarParaFimNoProximoFrame abaixo).
-        if (scrollRectSaida != null && isActiveAndEnabled)
-        {
-            StartCoroutine(RolarParaFimNoProximoFrame());
-        }
-    }
-
-    private System.Collections.IEnumerator RolarParaFimNoProximoFrame()
-    {
-        // Espera o layout (tamanho real do Content) ser recalculado antes de
-        // mover o scroll -- e' esse atraso de um frame que causava o "vai pro
-        // fim errado" quando a rolagem era feita na mesma chamada que mudava
-        // o texto.
-        Canvas.ForceUpdateCanvases();
-        yield return new WaitForEndOfFrame();
-        Canvas.ForceUpdateCanvases();
-        scrollRectSaida.verticalNormalizedPosition = 0f;
+        // Diagnósticos de puzzle ficam no inspetor da tentativa, separados de stdout.
+        var tentativa = UltimaTentativa;
+        if (tentativa == null || string.IsNullOrEmpty(linha)) return;
+        string diagnostico = tentativa.Diagnostico + "\n" + linha;
+        tentativa.Diagnostico = diagnostico.Length > 4096 ? diagnostico.Substring(diagnostico.Length - 4096) : diagnostico;
+        AoAtualizarTentativa?.Invoke();
     }
 }

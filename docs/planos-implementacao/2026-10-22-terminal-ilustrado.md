@@ -1,5 +1,7 @@
 # Terminal ilustrado — montagem sobre a arte
 
+Registro histórico de montagem. A interface vigente e aprovada em 12/12/2026 usa duas composições e painéis dinâmicos: [plano atual](2026-12-11-terminal-paineis-dinamicos.md). Não reaplicar esta montagem nem seus parâmetros sobre a versão atual.
+
 ## Documentação do método — 23/10/2026
 
 **Pedido:** documentar como o terminal foi transformado na versão polida e extrair uma lógica reutilizável para outras imagens/interfaces.

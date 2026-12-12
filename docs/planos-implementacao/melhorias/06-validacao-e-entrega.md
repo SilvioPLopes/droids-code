@@ -1,5 +1,19 @@
 # Plano de implementação — Validação e entrega
 
+Retomada vigente em [estado atual — 12/12/2026](../../plano-desenvolvimento.md#estado-atual--12122026). Aceite da interface atual em [terminal expansível](../2026-12-11-terminal-paineis-dinamicos.md); a build de novembro descrita abaixo antecede essas mudanças. Validar uma nova candidata WebGL antes de substituir o arquivo hospedado.
+
+## 26/11/2026 — Primeira distribuição Web para a tarefa #28
+
+Escopo desta rodada: gerar a distribuição jogável das 37 cenas habilitadas a partir do checkout `1a0ecbe` e dos manifests locais já modificados. O Unity 6000.5.8f1 tem o módulo WebGL instalado. O Editor está aberto. As fontes compartilhadas são `Assets`, `Packages` e `ProjectSettings`. O plano e a pasta de saída nova `output/web-itch-20261126/` são os únicos destinos de escrita da entrega no checkout.
+
+Antes da build, a pasta de saída não existia. O projeto usa o template Web `APPLICATION:Default`, compressão serializada `0`, fallback e threads desativados. Fazer a compilação em uma cópia isolada das fontes, com helper de Editor somente nessa cópia, as cenas habilitadas na ordem existente, Gzip e sem símbolos de depuração. Nenhum save pessoal é necessário. Reversão: remover apenas a saída nova desta rodada se solicitado. O projeto original e a distribuição Windows anterior ficam preservados.
+
+Aceite local: `BuildPipeline` bem-sucedido, ZIP com `index.html` na raiz e arquivos relativos do player Web, sem saves, logs, fontes ou executáveis nativos. Conferir limites de tamanho e integridade do ZIP. Abertura, controles e persistência no navegador e acesso pela página do itch.io exigem verificações próprias.
+
+**Retomada conferida em 30/11, release pausada a pedido do autor.** O batch isolado terminou com sucesso em 27/11, com zero erros e 360 avisos no resumo. A saída `output/web-itch-20261126/site/` contém `index.html`, `Build/` e `TemplateData/`. O arquivo `Build/site.data.gz` ocupa 187.561.110 bytes. A pasta da rodada ainda não contém ZIP. No último acesso de 26/11, a [página do itch.io](https://silvioplopes.itch.io/droids-code) estava em rascunho, sem arquivo incorporado. Ao retomar, conferir se esta é a versão desejada, empacotar a pasta `site`, validar o ZIP e só então testar a distribuição no Chrome. O aceite de jogabilidade permanece aberto na [issue #28](https://github.com/SilvioPLopes/droids-code/issues/28). A conferência de 30/11 foi feita em disco, sem abrir o Editor, executar o jogo ou acessar saves.
+
+Em 03/12, as medições da pasta e os testes pendentes no Chrome foram reunidos no [plano da próxima versão e publicação web](../2026-12-03-proxima-versao-e-publicacao-web.md). Começar por esse plano ao retomar a distribuição.
+
 **Objetivo:** comprovar cada mudança no nível necessário, preservar progresso e tornar a retomada verificável. Esta sessão valida documentos; os testes de jogo abaixo são planejamento para futuras entregas autorizadas.
 
 **Fontes:** [AGENTS.md](../../../AGENTS.md), [plano principal](README.md), [retomada vigente da CasaLip](../2026-10-16-correcao-casalip.md#retomada-vigente), [auditoria de cenas](../2026-10-17-auditoria-cenas.md) e contratos por sistema vinculados no índice principal.

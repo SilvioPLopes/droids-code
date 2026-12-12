@@ -1,5 +1,22 @@
 # Plano de desenvolvimento
 
+## Estado atual — 12/12/2026
+
+Ponto de entrada para o estado vigente. As tabelas e retomadas de outubro abaixo são referências datadas; decisões posteriores dos planos vinculados prevalecem. Prioridades da sprint continuam no [GitHub Projects](https://github.com/users/SilvioPLopes/projects/1/views/1), sem alteração remota do quadro nesta entrega.
+
+| Frente | Situação atual | Fonte de detalhe |
+|---|---|---|
+| Terminal Lua | Interface ilustrada expansível, Saída/Variáveis/Histórico, retorno pelo diário, preservação de edição e correções de recorte/colagem testados no Editor e aprovados pelo usuário em 12/12. Gabarito da casa conclui o puzzle e destranca a porta. | [Plano e evidências](planos-implementacao/2026-12-11-terminal-paineis-dinamicos.md) |
+| Diário e Apollo | Arte integrada com textos dinâmicos; objetivos concluídos e terceira dica repetida implementados. Estados ativos/concluídos e rolagem validados por API/input no Editor. Percurso completo de missão com NPC continua separado. | [Plano do diário](planos-implementacao/2026-12-09-diario-apollo.md) |
+| Controles | Janela ilustrada com fundo preto, acesso H, X/Voltar/Esc e bloqueio de movimento enquanto aberta. Composição aplicada e controles conferidos no Editor. | [Plano dos controles](planos-implementacao/2026-12-09-tutorial-controles.md) |
+| Distribuição web | Versão anterior rodou no itch.io conforme relato do autor. Esta interface ainda precisa de nova build e validação no navegador; o ZIP de novembro não contém estas mudanças. | [Plano de publicação](planos-implementacao/2026-12-03-proxima-versao-e-publicacao-web.md) |
+
+Próximo recorte: conferir o terminal compartilhado em um interior e gerar/testar uma candidata WebGL identificada por commit. Validar colagem, atalhos, textos longos, retorno do diário, conclusão do puzzle, travessia e persistência nessa candidata antes de substituir a versão hospedada. “Anotar código” persistente, bonificação sem dicas, áudio e revisão dos demais puzzles continuam propostas futuras; não fazem parte deste aceite.
+
+Arquitetura vigente em [interface](contextos/sistemas/interface.md) e [CasaLip](contextos/cenas/casalip.md). Evidências detalhadas permanecem nos planos de cada tarefa, sem replicá-las aqui. Histórico de entregas e matrizes em [docs/entrega](entrega/README.md).
+
+## Referências históricas de planejamento
+
 **Revisão:** atualização leve em 23/10/2026. Consulte primeiro o [índice](indice-trabalho.md). Este arquivo prioriza trabalho; comportamento e evidências permanecem nos contratos/planos vinculados. Os registros de17/10 abaixo continuam históricos quando houver atualização posterior explícita.
 
 **Frente atual — 28/10/2026:** este plano continua orquestrando as prioridades. [Portas, interiores e mapas](planos-implementacao/2026-10-28-portas-interiores-e-mapas.md) reúne a instalação dos acessos coletados, famílias de interiores com referência em CasaLip e melhoria de City/vale/Battle para detalhe adequado no zoom real, avaliando 4K/8K e importação efetiva. Casas 3/4 e 5/6 serão moradias separadas, conforme decisão do usuário; os dois conjuntos provisórios mantêm acessos independentes até definição dos interiores. Não encerra testes históricos nem autoriza mudar geometrias ou UI para compensar a arte.

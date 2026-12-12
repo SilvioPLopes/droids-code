@@ -188,7 +188,7 @@ public class MenuMundoManager : MonoBehaviour
         // Um terminal aberto por E pertence ao mundo, nao ao menu.
         if (terminal != null && terminal.EstaAberto)
         {
-            terminal.Fechar();
+            terminal.FecharConsultaOuTerminal();
             return;
         }
 
@@ -312,7 +312,7 @@ public class MenuMundoManager : MonoBehaviour
         {
             // NOVO (13/09/2026): esconde o Menu do Mundo antes de abrir o Terminal.
             _outroPainelAberto = true;
-            _fecharPainelAtual = terminal.Fechar;
+            _fecharPainelAtual = terminal.FecharConsultaOuTerminal;
             if (painelMenu != null) painelMenu.SetActive(false);
             terminal.Abrir();
         }

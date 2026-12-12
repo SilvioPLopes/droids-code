@@ -24,6 +24,8 @@ Alertas concretos e classificação dos **65 documentos fora de enredo** estão 
 
 ## Retomada
 
+Estado vigente e próximo recorte: [plano de desenvolvimento — 12/12/2026](plano-desenvolvimento.md#estado-atual--12122026). O terminal foi testado e aprovado pelo usuário; detalhes de comportamento e evidência ficam no plano da tarefa. As frentes antigas abaixo são consultas por necessidade.
+
 Organização documental: [inventário completo, riscos e consolidações propostas](planos-implementacao/2026-10-29-refatoracao-documentacao.md). Para casas e NPCs, começar pela [matriz de identidade e nomenclatura](planos-implementacao/2026-10-29-refatoracao-nomenclatura-ferrovale.md).
 
 Interiores: [revisão de diálogos, colisões e circulação](planos-implementacao/2026-10-29-revisao-interiores-dialogos-colisoes.md). O registro da montagem fica vinculado no histórico; não repetir o lote nem considerar circulação aprovada.
@@ -44,6 +46,7 @@ Interiores: [revisão de diálogos, colisões e circulação](planos-implementac
 | City: montagem e interação | [Contrato City](contextos/cenas/city.md) |
 | Auditoria de cenas e reutilização de prefabs | [Auditoria e pendências](planos-implementacao/2026-10-17-auditoria-cenas.md) |
 | UI compartilhada e método de composição | [Contrato](contextos/sistemas/interface.md), [interfaces sobre imagens](guias/interfaces-sobre-imagens.md) |
+| Terminal expansível e consultas | [Implementação aprovada, testes e pendências WebGL](planos-implementacao/2026-12-11-terminal-paineis-dinamicos.md) |
 | Menus de exploração: escolher só o painel envolvido | [Terminal](planos-implementacao/2026-10-22-terminal-ilustrado.md), [mundo](planos-implementacao/2026-10-23-menu-mundo-ilustrado.md), [loja](planos-implementacao/2026-10-23-loja-ilustrada.md), [Bag](planos-implementacao/2026-10-23-bag-ilustrada.md), [Status](planos-implementacao/2026-10-23-status-ilustrado.md), [Droid](planos-implementacao/2026-10-23-droid-ilustrado.md) |
 | Equipamentos e ícones | [Equipamentos Apollo](guias/equipamentos-apollo.md), [ícones de itens](guias/icones-de-itens.md), [aceite dos ícones](planos-implementacao/2026-10-23-sprites-unicas-itens.md) |
 | Salvar/carregar e mensagens | [Estado e save](contextos/sistemas/estado-e-save.md), [diagnóstico/retomada](planos-implementacao/2026-10-22-diagnostico-avisos-e-carregamento.md) |

@@ -24,6 +24,7 @@ public sealed class ApresentacaoTerminalIlustrado : MonoBehaviour
 
     void OnEnable()
     {
+        if (Application.isPlaying) ConsultaTerminal.Montar(this);
         AtualizarEscala();
         AtualizarDados();
         if (depuracao != null)

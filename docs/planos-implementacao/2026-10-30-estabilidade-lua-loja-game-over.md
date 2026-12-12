@@ -1,5 +1,15 @@
 # Plano de implementação — Lua recuperável, venda protegida e Game Over
 
+## Referência vigente — 12/12/2026
+
+O requisito pedagógico proposto em 09/12 já está implementado em ProgressoDePuzzle e foi conferido no gerador: atribuição direta rejeitada; gabarito com while conclui e destranca a porta. [Evidências e aceite](2026-12-11-terminal-paineis-dinamicos.md). Este teste finito no Editor não comprova proteção contra esgotamento de memória na build web. O relato de OOM e a candidata WebGL exigem validação própria; o laço infinito relatado não foi executado nesta rodada. [Estado atual e próximos passos](../plano-desenvolvimento.md#estado-atual--12122026).
+
+## 09/12/2026 — Revisão do relato web de 06/12
+
+Escopo desta rodada: registrar neste plano o diagnóstico e o aceite proposto. A captura fornecida mostra `abort("OOM")` e `abortOnCannotGrowMemory` no player web. A frequência é relato do participante. O trecho que duplica uma string repetidamente é compatível com esgotamento de memória antes da quota de instruções. A revisão foi estática; o trecho não foi executado. Próximo passo técnico: identificar onde a VM pode verificar o tamanho em bytes **antes** da alocação. Validar com um orçamento pequeno e entradas finitas de ambos os lados do limite, mensagem recuperável, nova execução funcional e ausência de recompensa na tentativa interrompida.
+
+Aceite pedagógico proposto: no catálogo, declarar por puzzle quando o objetivo exige um laço `while`. No gerador, combinar a condição numérica existente com evidência da execução atual de que o corpo do laço atualizou o nível para atingir a meta. Comentário, texto, corpo nunca visitado, laço sem efeito no nível e atribuição direta não satisfazem esse requisito. Uma solução equivalente com nomes auxiliares deve poder passar. Preservar puzzles com alternativas permitidas e conclusões já salvas. Conferir enunciados e fixtures dependentes antes de expandir o piloto. Implementação, teste Web e publicação da branch pendentes.
+
 > **Para os agentes executores:** usar `superpowers:subagent-driven-development`, adaptado ao pedido explícito de **três implementadores simultâneos**, com propriedade exclusiva abaixo. Não criar outros agentes nem cadeias de revisores. O coordenador verifica integração e opera o Unity sequencialmente. Etapas são acompanhadas por checkboxes neste plano.
 
 **Estado e data:** **PAUSADO por pedido explícito do usuário em 2026-10-30 — alerta de fim de tokens.** Implementação salva; não executar mais testes, mutações ou retomada automática. Próxima sessão somente após solicitação do usuário. Todas as derrotas geram Game Over; Continuar usa último save/checkpoint; preços/autosave da loja preservados.

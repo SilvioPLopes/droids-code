@@ -17,7 +17,7 @@ public sealed class ApresentacaoMenuMundoIlustrado : MonoBehaviour
         new Rect(222,765,350,99),new Rect(643,765,350,99)
     };
     bool ajustando;
-    static readonly string[] Rotulos={"Carregar","Salvar","Terminal","Status","Bag","Droid","Opções","Voltar"};
+    static readonly string[] Rotulos={"Carregar","Salvar","Terminal","Status","Bag","Droid","Diário","Voltar"};
 
     public Button[] Botoes => menu==null?new Button[0]:new[]{menu.botaoCarregar,menu.botaoSalvar,menu.botaoTerminal,
         menu.botaoStatus,menu.botaoBag,menu.botaoDroid,menu.botaoOpcoes,menu.botaoVoltar};

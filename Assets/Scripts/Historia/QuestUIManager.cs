@@ -37,6 +37,8 @@ public class QuestUIManager : MonoBehaviour
     public TextMeshProUGUI textoCuriosidade;
 
     public System.Action AoFechar;
+    public string ContextoDoPuzzle;
+    public string ApoioDoTerminal;
 
     private string _selecionada;
     private bool orientacaoSelecionada;
@@ -46,10 +48,11 @@ public class QuestUIManager : MonoBehaviour
     public void Conversar()
     {
         var quest = CatalogoDeQuests.Obter(_selecionada);
+        int dicasAnteriores = PedidosDeAjudaApollo.Consultados(quest);
         int pedido = PedidosDeAjudaApollo.Proximo(quest);
         PedidosDeAjudaApollo.Confirmar(quest, pedido);
-        AtualizarFala(quest);
-        var rolagem = textoApollo.GetComponentInParent<ScrollRect>();
+        AtualizarFala(quest, repetida: pedido == 3 && dicasAnteriores == 3);
+        var rolagem = textoApollo != null ? textoApollo.GetComponentInParent<ScrollRect>() : null;
         if (rolagem != null)
         {
             Canvas.ForceUpdateCanvases();
@@ -57,13 +60,16 @@ public class QuestUIManager : MonoBehaviour
         }
     }
 
-    void AtualizarFala(DefinicaoDeQuest quest)
+    void AtualizarFala(DefinicaoDeQuest quest, bool repetida = false)
     {
         if (textoApollo == null) return;
         int nivel = PedidosDeAjudaApollo.Consultados(quest);
         var falas = new System.Text.StringBuilder();
         for (int i = 1; i <= nivel; i++)
-            falas.AppendLine($"<b>Apollo · {i}/3</b>   {GuiaApollo.Falar(quest, i)}");
+        {
+            string aviso = repetida && i == 3 ? " · Dica repetida" : "";
+            falas.AppendLine($"<b>Apollo · {i}/3{aviso}</b>   {GuiaApollo.Falar(quest, i)}");
+        }
         textoApollo.text = falas.ToString().TrimEnd();
     }
 
@@ -201,13 +207,12 @@ public class QuestUIManager : MonoBehaviour
         Button botao = Instantiate(prefabBotaoQuest, painelListaDeQuests);
         botao.gameObject.SetActive(true);
 
-        string marcador = q.EhPrincipal ? "◆ " : (q.EhDeGuilda ? "⚙ " : "• ");
         string estado = ativa
             ? (GerenciadorDeQuests.PodeEntregar(q.Id) ? "  (pronta para entregar)" : "")
             : "  (concluída)";
 
         var tmp = botao.GetComponentInChildren<TextMeshProUGUI>();
-        if (tmp != null) tmp.text = $"{marcador}{q.Titulo}{estado}";
+        if (tmp != null) tmp.text = $"{q.Titulo}{estado}";
 
         string idCapturado = q.Id;
         botao.onClick.AddListener(() =>
@@ -227,8 +232,10 @@ public class QuestUIManager : MonoBehaviour
         if (rolagem != null) rolagem.verticalNormalizedPosition = 1f;
         if (q == null)
         {
-            DefinirTexto(textoTitulo, "Orientação de Apollo");
-            DefinirTexto(textoResumo, "Chame Apollo para descobrir o próximo passo.");
+            var puzzle = CatalogoDePuzzles.Obter(ContextoDoPuzzle);
+            DefinirTexto(textoTitulo, puzzle?.Titulo ?? "Orientação de Apollo");
+            DefinirTexto(textoResumo, string.IsNullOrWhiteSpace(ApoioDoTerminal)
+                ? "Peça uma dica ao Apollo para descobrir o próximo passo." : ApoioDoTerminal);
             DefinirTexto(textoObjetivos, "");
             DefinirTexto(textoRecompensas, "");
             DefinirTexto(textoCuriosidade, "");
