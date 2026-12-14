@@ -9,6 +9,7 @@ namespace DroidsCode.Scripting
     // aplicar qualquer mudanca. Ver CORRECAO_ARQUITETURA_TERMINAL_MENU.md.
     public class TerminalDroidApi
     {
+        internal System.Action<long> VerificarTextoGerado { get; set; }
         private readonly Droid _droid;
         private readonly GerenciadorDeEstado _estado;
         private Dictionary<string, int> inventarioAntes;
@@ -61,6 +62,7 @@ namespace DroidsCode.Scripting
                 var p = _droid.ObterPeca(slot);
                 texto.AppendLine($"{slot}: {(p == null ? "Vazio" : p.Nome + " [" + p.IdItem + "]")}");
             }
+            VerificarTextoGerado?.Invoke(texto.Length);
             var resultado = texto.ToString(); Registrar(resultado); return resultado;
         }
 
@@ -336,18 +338,6 @@ namespace DroidsCode.Scripting
             return _droid.Pontos.PontosDisponiveis;
         }
 
-        // Ex. Lua: droid.testeAdicionarPontos(500)
-        // SOMENTE PARA TESTES -- ignora completamente a economia normal do
-        // jogo (nivel/XP). Serve pra você testar builds de técnica/atributo
-        // sem precisar farmar batalha toda vez. Considere remover ou esconder
-        // isso antes de qualquer build final/demo pra terceiros.
-        public void TesteAdicionarPontos(int quantidade)
-        {
-            _droid.Pontos.DefinirPontos(_droid.Pontos.PontosDisponiveis + quantidade);
-            HouveAlteracoesNoDroid = true;
-            Registrar($"[TESTE] +{quantidade} pontos (total agora: {_droid.Pontos.PontosDisponiveis}).");
-        }
-
         // Ex. Lua: droid.obterAtributo("For") -- leitura pura, nao gasta pontos
         internal int? ForcaLidaNaTentativa { get; set; }
 
@@ -369,9 +359,15 @@ namespace DroidsCode.Scripting
         {
             if (_droid.TecnicasConfiguradas.Count == 0)
             {
-                return "Nenhuma técnica configurada.";
+                const string vazio = "Nenhuma técnica configurada.";
+                VerificarTextoGerado?.Invoke(vazio.Length);
+                return vazio;
             }
 
+            long caracteres = 0;
+            foreach (string nome in _droid.TecnicasConfiguradas.Keys)
+                caracteres += (nome == null ? 0 : nome.Length) + 2L;
+            VerificarTextoGerado?.Invoke(caracteres - 2);
             return string.Join(", ", _droid.TecnicasConfiguradas.Keys);
         }
 

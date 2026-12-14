@@ -97,9 +97,10 @@ public static class ValidacaoLimiteLua
             runner.EstadoAtual == EstadoExecucao.LimiteExcedido, "Fonte longa não recusada antes da compilação.");
         Exigir(runner.IniciarExecucao("MoonSharp_dump_b64::AAAA", new LimitesDeExecucao()) &&
             runner.EstadoAtual == EstadoExecucao.Falhou && !runner.UltimoResultado.ErroDeLua, "Bytecode não recusado como entrada conhecida.");
-        int pontos = droid.Pontos.PontosDisponiveis;
-        Exigir(!runner.ExecutarCodigo("droid.testeAdicionarPontos(1); error('apos comando')").Sucesso &&
-            droid.Pontos.PontosDisponiveis == pontos + 1 && runner.UltimoResultado.MensagemErro.Contains("efeitos parciais"),
+        // Preparação exclusiva da fixture C#, sem comando de pontos exposto ao jogador.
+        droid.Pontos.DefinirPontos(20);
+        Exigir(!runner.ExecutarCodigo("droid.subirAtributo('For',1); error('apos comando')").Sucesso &&
+            droid.Pontos.PontosDisponiveis < 20 && runner.UltimoResultado.MensagemErro.Contains("efeitos parciais"),
             "Limite de atomicidade existente não foi informado.");
         Exigir(runner.ExecutarCodigo("ok=42").Sucesso, "Recuperação final.");
         return "PASS: quotas finitas, cálculo/while/recursão, persistência, erros, cancelamento, concorrência, módulos, saída, fonte e efeitos parciais.";
@@ -194,8 +195,20 @@ public static class ValidacaoLimiteLua
                 "UI publicou vitória em limite ou apagou código.");
             Executar("fixture_lua=42"); Frame();
             Exigir(eventos == 3 && terminal.botaoExecutar.interactable, "UI não recuperou após limite.");
+            const string textoFinito = "local s='x'; for i=1,20 do s=s..s end; nivel_agua=100";
+            Executar(textoFinito);
+            for (int frame = 0; frame < 210 && terminal.Runner.EstadoAtual == EstadoExecucao.Executando; frame++) Frame();
+            Exigir(terminal.Runner.EstadoAtual == EstadoExecucao.LimiteExcedido && eventos == 3 && campo.text == textoFinito,
+                "UI publicou vitória em limite de memória ou alterou o código.");
+            Exigir(terminal.UltimaTentativa.Saida.Contains("memória") && terminal.Runner.ObterVariavelNumerica("nivel_agua") == null,
+                "Limite de memória sem mensagem recuperável ou com valor parcial disponível.");
+            Executar("fixture_lua=42; print(fixture_lua)"); Frame();
+            Exigir(eventos == 4 && terminal.UltimaTentativa.Saida == "42" && terminal.botaoExecutar.interactable,
+                "UI não recuperou após limite de memória.");
+            var ajuda = (string)typeof(TerminalUIManager).GetField("TextoAjudaPadrao", BindingFlags.Static | BindingFlags.NonPublic).GetValue(null);
+            Exigir(!ajuda.Contains("testeAdicionarPontos"), "Ajuda anuncia comando removido.");
             terminal.Fechar();
-            return "PASS UI/API: um Resume/frame, sucesso único, erro/limite sem evento, duplo clique, fechar/reabrir, contexto e OnDisable. Input físico e visual pendentes.";
+            return "PASS UI/API: um Resume/frame, sucesso único, erro/limites de instruções e memória sem vitória, código preservado, recuperação, ajuda pública, contexto e OnDisable. Input físico e visual pendentes.";
         }
         finally
         {

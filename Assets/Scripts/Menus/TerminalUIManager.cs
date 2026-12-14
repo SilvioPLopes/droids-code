@@ -137,8 +137,7 @@ public class TerminalUIManager : MonoBehaviour
         "  droid.esquecerTecnica(\"nome\")\n" +
         "  droid.obterAtributo(\"nome\")        -- retorna número\n" +
         "  droid.listarTecnicas()              -- retorna texto\n" +
-        "  droid.obterPontosDisponiveis()       -- retorna número\n" +
-        "  droid.testeAdicionarPontos(quantidade) -- [TESTE] ignora XP/nível";
+        "  droid.obterPontosDisponiveis()       -- retorna número";
 
     void Start()
     {

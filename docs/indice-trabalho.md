@@ -24,7 +24,7 @@ Alertas concretos e classificação dos **65 documentos fora de enredo** estão 
 
 ## Retomada
 
-Estado vigente e próximo recorte: [plano de desenvolvimento — 13/12/2026](plano-desenvolvimento.md#estado-atual--13122026). O terminal foi testado e aprovado pelo usuário; detalhes de comportamento e evidência ficam no plano da tarefa. Trilha sonora concluída e aprovada pelo autor em 13/12: menu, cidade/interiores, vale e batalha; matriz de faixas no estado vigente. A nova build WebGL continua pendente. As frentes antigas abaixo são consultas por necessidade.
+Estado vigente e próximo recorte: [plano de desenvolvimento — 14/12/2026](plano-desenvolvimento.md#estado-atual--14122026). O terminal foi testado e aprovado pelo usuário; detalhes de comportamento e evidência ficam no plano da tarefa. Trilha sonora concluída e aprovada pelo autor em13/12: menu, cidade/interiores, vale e batalha. Candidata WebGL14/12 enviada/aceita; QA local de Lua/puzzle/save passou, conferência hospedada pendente por limite de uso da revisão automática. Página publicada; exploração tem4 descobertas implementadas e9 propostas. Issues #28/#90 atualizadas, #93 exploração aberta e #94 página concluída; campos do quadro ainda pendentes. [Fechamento e retomada](planos-implementacao/2026-12-03-proxima-versao-e-publicacao-web.md#retomada-vigente--fechamento-autônomo-de-14122026). As frentes antigas abaixo são consultas por necessidade.
 
 Organização documental: [inventário completo, riscos e consolidações propostas](planos-implementacao/2026-10-29-refatoracao-documentacao.md). Para casas e NPCs, começar pela [matriz de identidade e nomenclatura](planos-implementacao/2026-10-29-refatoracao-nomenclatura-ferrovale.md).
 
@@ -36,6 +36,7 @@ Interiores: [revisão de diálogos, colisões e circulação](planos-implementac
 
 | Necessidade | Fonte de entrada |
 |---|---|
+| Descobertas e recompensas opcionais | [Matriz vigente:4 implementadas/9 propostas](planos-implementacao/2026-12-13-exploracao-recompensas.md) |
 | Prioridades e backlog | [Plano de desenvolvimento](plano-desenvolvimento.md), [melhorias por tema](planos-implementacao/melhorias/README.md) |
 | Arquitetura e relações entre sistemas | [Contexto do projeto](contexto-projeto.md) |
 | Casas, NPCs, identidade e presença única | [Matriz e plano de Ferrovale](planos-implementacao/2026-10-29-refatoracao-nomenclatura-ferrovale.md) |

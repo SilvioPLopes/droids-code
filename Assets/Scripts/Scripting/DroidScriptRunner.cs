@@ -7,6 +7,7 @@ namespace DroidsCode.Scripting
     {
         private Script _vm;
         private ProgressoDePuzzle _progresso;
+        private OrcamentoMemoriaLua _orcamento;
         private Coroutine _coroutine;
         private readonly TerminalDroidApi _api;
         private LimitesDeExecucao _limites;
@@ -30,6 +31,12 @@ namespace DroidsCode.Scripting
                 CoreModules.TableIterators | CoreModules.Math | CoreModules.Bit32);
             _vm.Options.DebugPrint = _api.RegistrarSaida;
             _vm.Globals["droid"] = _api;
+            _orcamento = new OrcamentoMemoriaLua();
+            _orcamento.DefinirLimites(_limites);
+            _vm.Options.BeforeStringAllocation = _orcamento.RegistrarTexto;
+            _vm.Options.BeforeTableAllocation = _orcamento.RegistrarTabela;
+            _vm.Options.BeforeTableEntryAllocation = _orcamento.RegistrarEntrada;
+            _api.VerificarTextoGerado = _orcamento.RegistrarTexto;
         }
 
         // false significa concorrência recusada: o job e seu resultado são preservados.
@@ -63,6 +70,7 @@ namespace DroidsCode.Scripting
             try
             {
                 if (_vm == null || (avaliarPuzzle && novaTentativa)) CriarVm();
+                _orcamento.DefinirLimites(_limites);
                 _api.IniciarExecucaoEquipamentos();
                 _cicloEquipamentosAberto = true;
                 if (avaliarPuzzle)
@@ -74,7 +82,7 @@ namespace DroidsCode.Scripting
                 _coroutine = _vm.CreateCoroutine(funcao).Coroutine;
                 _coroutine.AutoYieldCounter = _limites.InstrucoesPorRetomada;
             }
-            catch (InterpreterException ex) { Terminar(EstadoExecucao.Falhou, ex.DecoratedMessage, true); }
+            catch (InterpreterException ex) { TerminarErroLua(ex); }
             catch (Exception ex) { Terminar(EstadoExecucao.Falhou, "Falha ao iniciar execução: " + ex.Message); }
             return true;
         }
@@ -94,7 +102,7 @@ namespace DroidsCode.Scripting
                 else if (_retomadas >= _limites.MaximoDeRetomadas)
                     Terminar(EstadoExecucao.LimiteExcedido, MensagemLimiteInstrucoes);
             }
-            catch (InterpreterException ex) { Terminar(EstadoExecucao.Falhou, ex.DecoratedMessage, true); }
+            catch (InterpreterException ex) { TerminarErroLua(ex); }
             catch (Exception ex) { Terminar(EstadoExecucao.Falhou, "Falha durante execução: " + ex.Message); }
             return EstadoAtual;
         }
@@ -105,11 +113,31 @@ namespace DroidsCode.Scripting
                 Terminar(EstadoExecucao.Cancelada, "Execução cancelada. As variáveis desta sessão foram reiniciadas. Você pode editar e executar novamente.");
         }
 
+        private void TerminarErroLua(InterpreterException ex)
+        {
+            bool limite = _orcamento != null && _orcamento.Excedido;
+            Terminar(limite ? EstadoExecucao.LimiteExcedido : EstadoExecucao.Falhou,
+                limite ? OrcamentoMemoriaLua.Mensagem : ex.DecoratedMessage, !limite);
+        }
+
         private void Terminar(EstadoExecucao estado, string mensagem, bool erroDeLua = false)
         {
             bool sucesso = estado == EstadoExecucao.Concluida;
             try
             {
+                if (sucesso)
+                {
+                    // Finalizar a observação antes de confirmar efeitos: a transferência
+                    // das variáveis observadas também pode criar entradas na tabela global.
+                    try { _progresso?.Encerrar(); }
+                    catch (InterpreterException) when (_orcamento != null && _orcamento.Excedido)
+                    {
+                        sucesso = false;
+                        estado = EstadoExecucao.LimiteExcedido;
+                        mensagem = OrcamentoMemoriaLua.Mensagem;
+                        erroDeLua = false;
+                    }
+                }
                 if (_cicloEquipamentosAberto)
                 {
                     _cicloEquipamentosAberto = false;
@@ -118,9 +146,12 @@ namespace DroidsCode.Scripting
             }
             finally
             {
-                _progresso?.Encerrar();
                 _coroutine = null;
-                if (!sucesso) _vm = null;
+                if (!sucesso)
+                {
+                    _vm = null; _progresso = null; _orcamento = null;
+                    _api.VerificarTextoGerado = null;
+                }
                 EstadoAtual = estado;
                 if (!sucesso && _api.HouveAlteracoesNoDroid)
                     mensagem += " Comandos já aplicados ao Droid podem ter efeitos parciais em atributos, pontos e técnicas; não há reversão integral dessas alterações.";
