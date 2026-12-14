@@ -1,8 +1,21 @@
 # Plano de desenvolvimento
 
-## Estado atual — 12/12/2026
+<a id="estado-atual--12122026"></a>
 
-Ponto de entrada para o estado vigente. As tabelas e retomadas de outubro abaixo são referências datadas; decisões posteriores dos planos vinculados prevalecem. Prioridades da sprint continuam no [GitHub Projects](https://github.com/users/SilvioPLopes/projects/1/views/1), sem alteração remota do quadro nesta entrega.
+## Estado atual — 13/12/2026
+
+Ponto de entrada para o estado vigente. As tabelas e retomadas de outubro abaixo são referências datadas; decisões posteriores dos planos vinculados prevalecem. No [GitHub Projects](https://github.com/users/SilvioPLopes/projects/1), a entrega musical #92 foi concluída em 13/12; a candidata WebGL #28 permanece pendente.
+
+**Trilha sonora — entregue, testada e aprovada pelo autor em 13/12/2026.** Uma fonte 2D, volume inicial de 12%, loop e troca suave; cidade e interiores preservam a reprodução nas portas/andares.
+
+| Cenário | Música | Duração |
+|---|---|---|
+| MainMenu | Primeira Luz — primeira composição instrumental | 1min30 |
+| City, CasaLip e 31 interiores urbanos | Luzes de Ferrovale | 3min |
+| Game — vale | Ecos de Sucata | 3min |
+| Battle | Pulso de Perigo | 2min |
+
+GameOver e cenas sem rota ficam sem estas faixas. Arquivos, assinaturas e proveniência em [Assets/Resources/Audio/LEIA-ME.md](../Assets/Resources/Audio/LEIA-ME.md). [Entrega #92 concluída](https://github.com/SilvioPLopes/droids-code/issues/92) na sprint atual; [candidata WebGL #28](https://github.com/SilvioPLopes/droids-code/issues/28) continua pendente, incluindo áudio após interação, volume e custo de carregamento. [US-003/#32](https://github.com/SilvioPLopes/droids-code/issues/32) segue aberto para teste observado do slider. O aceite no Unity não representa build nova no itch.io.
 
 | Frente | Situação atual | Fonte de detalhe |
 |---|---|---|
@@ -11,7 +24,7 @@ Ponto de entrada para o estado vigente. As tabelas e retomadas de outubro abaixo
 | Controles | Janela ilustrada com fundo preto, acesso H, X/Voltar/Esc e bloqueio de movimento enquanto aberta. Composição aplicada e controles conferidos no Editor. | [Plano dos controles](planos-implementacao/2026-12-09-tutorial-controles.md) |
 | Distribuição web | Versão anterior rodou no itch.io conforme relato do autor. Esta interface ainda precisa de nova build e validação no navegador; o ZIP de novembro não contém estas mudanças. | [Plano de publicação](planos-implementacao/2026-12-03-proxima-versao-e-publicacao-web.md) |
 
-Próximo recorte: conferir o terminal compartilhado em um interior e gerar/testar uma candidata WebGL identificada por commit. Validar colagem, atalhos, textos longos, retorno do diário, conclusão do puzzle, travessia e persistência nessa candidata antes de substituir a versão hospedada. “Anotar código” persistente, bonificação sem dicas, áudio e revisão dos demais puzzles continuam propostas futuras; não fazem parte deste aceite.
+Próximo recorte: conferir o terminal compartilhado em um interior e gerar/testar uma candidata WebGL identificada por commit. Validar colagem, atalhos, textos longos, retorno do diário, conclusão do puzzle, travessia e persistência nessa candidata antes de substituir a versão hospedada. “Anotar código” persistente, bonificação sem dicas e revisão dos demais puzzles continuam propostas futuras; não fazem parte deste aceite.
 
 Arquitetura vigente em [interface](contextos/sistemas/interface.md) e [CasaLip](contextos/cenas/casalip.md). Evidências detalhadas permanecem nos planos de cada tarefa, sem replicá-las aqui. Histórico de entregas e matrizes em [docs/entrega](entrega/README.md).
 

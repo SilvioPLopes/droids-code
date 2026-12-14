@@ -24,7 +24,7 @@ Alertas concretos e classificação dos **65 documentos fora de enredo** estão 
 
 ## Retomada
 
-Estado vigente e próximo recorte: [plano de desenvolvimento — 12/12/2026](plano-desenvolvimento.md#estado-atual--12122026). O terminal foi testado e aprovado pelo usuário; detalhes de comportamento e evidência ficam no plano da tarefa. As frentes antigas abaixo são consultas por necessidade.
+Estado vigente e próximo recorte: [plano de desenvolvimento — 13/12/2026](plano-desenvolvimento.md#estado-atual--13122026). O terminal foi testado e aprovado pelo usuário; detalhes de comportamento e evidência ficam no plano da tarefa. Trilha sonora concluída e aprovada pelo autor em 13/12: menu, cidade/interiores, vale e batalha; matriz de faixas no estado vigente. A nova build WebGL continua pendente. As frentes antigas abaixo são consultas por necessidade.
 
 Organização documental: [inventário completo, riscos e consolidações propostas](planos-implementacao/2026-10-29-refatoracao-documentacao.md). Para casas e NPCs, começar pela [matriz de identidade e nomenclatura](planos-implementacao/2026-10-29-refatoracao-nomenclatura-ferrovale.md).
 
